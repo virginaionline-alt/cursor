@@ -81,6 +81,7 @@ The fastest way to start a post is to copy the sample that uses the template.
 | `rules` | Numbered rules; each one strikes out the weak version and types the better one | `posts/voice-prompt.json` |
 | `duo` | Two concepts explained in two large cards, plus two short closing cards | `posts/skills-vs-tools.json` |
 | `pipeline` | Steps in a row joined by a rail, with a log of one example run underneath | `posts/task-handoff.json` |
+| `list` | A ranked list (tools, repos, courses) with a number and a bar on each row, and a total at the bottom | `posts/agent-repos.json` |
 
 ### Caption
 
@@ -102,11 +103,15 @@ closing lines, the repost ask, the P.S. and your sign-off.
 
 ## Before you post
 
-The five samples were written from the topics of the existing "Tech with
-Taufique" graphics. Two of them contain illustrative numbers: the latency
-figures in `voice-latency` and the invoice export in `task-handoff` are marked
-as examples in the graphic. Replace them with your own measurements if you
-have them.
+- The first five posts (`voice-*`, `skills-vs-tools`, `task-handoff`) were
+  written from the topics of the existing "Tech with Taufique" graphics. Two of
+  them contain illustrative numbers: the latency figures in `voice-latency` and
+  the invoice export in `task-handoff` are marked as examples in the graphic.
+  Replace them with your own measurements if you have them.
+- Posts that cite outside facts (GitHub stars, pricing models, commands) were
+  checked against the official pages on 28 November 2026. Star counts and
+  pricing change, so re-check them if you post later, and update the date shown
+  in the graphic.
 
 ## How it works
 
