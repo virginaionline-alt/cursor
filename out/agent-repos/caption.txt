@@ -1,0 +1,46 @@
+You don't need a paid platform to build an AI agent.
+
+7 open-source repos cover most of it.
+
+671k GitHub stars between them.
+
+Sorted by how you like to build:
+
+VISUAL BUILDERS
+
+[n8n] ★ 212k
+└ Workflow automation with native AI and 400+ integrations.
+
+[Dify] ★ 162k
+└ Agentic workflows and RAG pipelines in one workspace.
+
+[Langflow] ★ 157k
+└ Build and deploy AI agents and workflows.
+
+CODE FRAMEWORKS
+
+[CrewAI] ★ 61.3k
+└ Orchestrates role-playing, autonomous AI agents.
+
+[LangGraph] ★ 45.5k
+└ Resilient agents, built as graphs with state.
+
+VOICE
+
+[Pipecat] ★ 17.5k
+└ Framework for voice agents and realtime AI.
+
+[LiveKit Agents] ★ 15.4k
+└ Framework for realtime voice AI agents.
+
+Star counts are from GitHub on 28 November 2026.
+
+Open source does not always mean free for business use.
+
+Read each license before you build on it.
+
+Repost ♻️ to help someone who is about to pay for an agent builder.
+
+P.S. Which repo would you add to the list?
+
+Follow Md Taufique Alam for weekly AI automation.

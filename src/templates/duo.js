@@ -77,9 +77,10 @@ function render(spec, h) {
   const cards = d.cards
     .map((card, i) => {
       const at = 300 + i * step;
-      const split = card.code.indexOf(':');
+      // "label: rest" and "$ command" both get a coloured prefix.
+      const split = card.code.startsWith('$ ') ? 0 : card.code.indexOf(':');
       const code =
-        split > 0
+        split >= 0
           ? `<b>${h.esc(card.code.slice(0, split + 1))}</b><span data-at="${at}" data-dur="750" data-ease="linear" data-type="${h.esc(card.code.slice(split + 1))}">${h.esc(card.code.slice(split + 1))}</span>`
           : `<span data-at="${at}" data-dur="750" data-ease="linear" data-type="${h.esc(card.code)}">${h.esc(card.code)}</span>`;
       const bullets = card.bullets

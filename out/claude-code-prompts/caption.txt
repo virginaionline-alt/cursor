@@ -1,0 +1,31 @@
+Most bad Claude Code output starts with a vague prompt.
+
+The official docs are clear about this.
+
+Four habits fix most of it.
+
+1. Be specific
+└ Name the file, the symptom and what "fixed" looks like.
+└ It saves you a round of corrections later.
+
+2. Add a check
+└ "Run the auth tests after, and keep going until they pass."
+└ Ask to see the output. "All tests pass" on its own tells you very little.
+
+3. Plan first
+└ Press Shift+Tab for plan mode, or start one prompt with /plan.
+└ Claude reads the code and proposes a plan. No edits until you approve.
+
+4. Save the rules
+└ Put always-do rules in CLAUDE.md. /init writes a starter file.
+└ It is guidance, not a guarantee. Keep it short.
+
+None of this needs a new tool.
+
+It is the same model with a better brief.
+
+Repost ♻️ to help someone who is fighting with Claude Code.
+
+P.S. Which of the four do you skip most?
+
+Follow Md Taufique Alam for weekly AI automation.

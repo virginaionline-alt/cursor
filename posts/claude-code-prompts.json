@@ -1,0 +1,69 @@
+{
+  "template": "rules",
+  "glyph": "code",
+  "title": "Stop writing vague prompts in {Claude Code}",
+  "subtitle": "Four habits from the official docs, with the fix for each.",
+  "data": {
+    "rows": [
+      {
+        "icon": "target",
+        "name": "Be specific",
+        "color": "sky",
+        "text": "Name the file, the symptom and what fixed looks like.",
+        "where": "THE PROMPT",
+        "bad": "Fix the login bug.",
+        "good": "Login returns 401 for valid users. Check auth.ts. Fixed = the login test passes."
+      },
+      {
+        "icon": "shield",
+        "name": "Add a check",
+        "color": "mint",
+        "text": "Tell it what to run, and ask to see the output.",
+        "where": "THE PROMPT",
+        "bad": "Make sure it works.",
+        "good": "Run the auth tests after, and keep going until they pass."
+      },
+      {
+        "icon": "route",
+        "name": "Plan first",
+        "color": "violet",
+        "text": "Use plan mode for changes you want to review first.",
+        "where": "SHIFT+TAB, OR START WITH /plan",
+        "bad": "Refactor the billing module.",
+        "good": "/plan Refactor the billing module. No edits until I approve."
+      },
+      {
+        "icon": "book",
+        "name": "Save rules",
+        "color": "amber",
+        "text": "Put always-do rules in CLAUDE.md, not in every prompt.",
+        "where": "CLAUDE.md",
+        "bad": "Remember, we use pnpm, not npm.",
+        "good": "Run /init, then add: Use pnpm, never npm."
+      }
+    ]
+  },
+  "caption": {
+    "hook": "Most bad Claude Code output starts with a vague prompt.",
+    "lines": [
+      "The official docs are clear about this.",
+      "Four habits fix most of it."
+    ],
+    "sections": [
+      {
+        "items": [
+          { "text": "1. Be specific", "sub": ["Name the file, the symptom and what \"fixed\" looks like.", "It saves you a round of corrections later."] },
+          { "text": "2. Add a check", "sub": ["\"Run the auth tests after, and keep going until they pass.\"", "Ask to see the output. \"All tests pass\" on its own tells you very little."] },
+          { "text": "3. Plan first", "sub": ["Press Shift+Tab for plan mode, or start one prompt with /plan.", "Claude reads the code and proposes a plan. No edits until you approve."] },
+          { "text": "4. Save the rules", "sub": ["Put always-do rules in CLAUDE.md. /init writes a starter file.", "It is guidance, not a guarantee. Keep it short."] }
+        ]
+      }
+    ],
+    "outro": [
+      "None of this needs a new tool.",
+      "It is the same model with a better brief."
+    ],
+    "repost": "to help someone who is fighting with Claude Code.",
+    "ps": "Which of the four do you skip most?"
+  }
+}
