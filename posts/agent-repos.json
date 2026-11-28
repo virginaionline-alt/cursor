@@ -1,56 +1,144 @@
 {
   "template": "list",
   "glyph": "bot",
-  "title": "7 open-source repos to build {AI agents}",
+  "title": "7 GitHub repos to build {AI agents}",
   "subtitle": "Visual builders, code frameworks and voice. Sorted by stars.",
   "data": {
     "suffix": "k",
-    "total": { "label": "Combined", "note": "GitHub stars · 28 Nov 2026" },
+    "total": {
+      "label": "Combined",
+      "note": "GitHub stars · 28 Nov 2026"
+    },
     "rows": [
-      { "name": "n8n", "mark": "n8", "tag": "VISUAL", "color": "rose", "value": 212, "text": "Visual workflow automation with native AI." },
-      { "name": "Dify", "mark": "Di", "tag": "VISUAL", "color": "sky", "value": 162, "text": "Agentic workflows and RAG in one workspace." },
-      { "name": "Langflow", "mark": "Lf", "tag": "VISUAL", "color": "violet", "value": 157, "text": "Build and deploy AI agents and workflows." },
-      { "name": "CrewAI", "mark": "Cr", "tag": "CODE", "color": "amber", "value": 61.3, "text": "Orchestrate role-playing, autonomous agents." },
-      { "name": "LangGraph", "mark": "Lg", "tag": "CODE", "color": "mint", "value": 45.5, "text": "Resilient agents, built as graphs with state." },
-      { "name": "Pipecat", "mark": "Pc", "tag": "VOICE", "color": "lime", "value": 17.5, "text": "Voice agents, multimodal apps, realtime AI." },
-      { "name": "LiveKit Agents", "mark": "Lk", "tag": "VOICE", "color": "sky", "value": 15.4, "text": "Build realtime voice AI agents." }
+      {
+        "name": "n8n",
+        "mark": "n8",
+        "tag": "VISUAL",
+        "color": "rose",
+        "value": 212,
+        "text": "Visual workflow automation with native AI."
+      },
+      {
+        "name": "Dify",
+        "mark": "Di",
+        "tag": "VISUAL",
+        "color": "sky",
+        "value": 162,
+        "text": "Agentic workflows and RAG in one workspace."
+      },
+      {
+        "name": "Langflow",
+        "mark": "Lf",
+        "tag": "VISUAL",
+        "color": "violet",
+        "value": 157,
+        "text": "Build and deploy AI agents and workflows."
+      },
+      {
+        "name": "CrewAI",
+        "mark": "Cr",
+        "tag": "CODE",
+        "color": "amber",
+        "value": 61.3,
+        "text": "Orchestrate role-playing, autonomous agents."
+      },
+      {
+        "name": "LangGraph",
+        "mark": "Lg",
+        "tag": "CODE",
+        "color": "mint",
+        "value": 45.5,
+        "text": "Resilient agents, built as graphs with state."
+      },
+      {
+        "name": "Pipecat",
+        "mark": "Pc",
+        "tag": "VOICE",
+        "color": "lime",
+        "value": 17.5,
+        "text": "Voice agents, multimodal apps, realtime AI."
+      },
+      {
+        "name": "LiveKit Agents",
+        "mark": "Lk",
+        "tag": "VOICE",
+        "color": "sky",
+        "value": 15.4,
+        "text": "Build realtime voice AI agents."
+      }
     ]
   },
   "caption": {
     "hook": "You don't need a paid platform to build an AI agent.",
     "lines": [
-      "7 open-source repos cover most of it.",
-      "671k GitHub stars between them.",
+      "7 repos on GitHub cover most of it.",
+      "671k stars between them.",
       "Sorted by how you like to build:"
     ],
     "sections": [
       {
         "title": "VISUAL BUILDERS",
         "items": [
-          { "text": "[n8n] ★ 212k", "sub": ["Workflow automation with native AI and 400+ integrations."] },
-          { "text": "[Dify] ★ 162k", "sub": ["Agentic workflows and RAG pipelines in one workspace."] },
-          { "text": "[Langflow] ★ 157k", "sub": ["Build and deploy AI agents and workflows."] }
+          {
+            "text": "[n8n] ★ 212k",
+            "sub": [
+              "Workflow automation with native AI. Self-host it or use their cloud."
+            ]
+          },
+          {
+            "text": "[Dify] ★ 162k",
+            "sub": [
+              "Agentic workflows and RAG pipelines in one workspace."
+            ]
+          },
+          {
+            "text": "[Langflow] ★ 157k",
+            "sub": [
+              "Build and deploy AI agents and workflows."
+            ]
+          }
         ]
       },
       {
         "title": "CODE FRAMEWORKS",
         "items": [
-          { "text": "[CrewAI] ★ 61.3k", "sub": ["Orchestrates role-playing, autonomous AI agents."] },
-          { "text": "[LangGraph] ★ 45.5k", "sub": ["Resilient agents, built as graphs with state."] }
+          {
+            "text": "[CrewAI] ★ 61.3k",
+            "sub": [
+              "Orchestrates role-playing, autonomous AI agents."
+            ]
+          },
+          {
+            "text": "[LangGraph] ★ 45.5k",
+            "sub": [
+              "Resilient agents, built as graphs with state."
+            ]
+          }
         ]
       },
       {
         "title": "VOICE",
         "items": [
-          { "text": "[Pipecat] ★ 17.5k", "sub": ["Framework for voice agents and realtime AI."] },
-          { "text": "[LiveKit Agents] ★ 15.4k", "sub": ["Framework for realtime voice AI agents."] }
+          {
+            "text": "[Pipecat] ★ 17.5k",
+            "sub": [
+              "Framework for voice agents and realtime AI."
+            ]
+          },
+          {
+            "text": "[LiveKit Agents] ★ 15.4k",
+            "sub": [
+              "Framework for realtime voice AI agents."
+            ]
+          }
         ]
       }
     ],
     "outro": [
       "Star counts are from GitHub on 28 November 2026.",
-      "Open source does not always mean free for business use.",
-      "Read each license before you build on it."
+      "Not all seven are open source in the strict sense.",
+      "n8n is fair-code, and Dify adds its own conditions.",
+      "Read each license before you build a business on it."
     ],
     "repost": "to help someone who is about to pay for an agent builder.",
     "ps": "Which repo would you add to the list?"

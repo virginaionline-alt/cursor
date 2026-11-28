@@ -18,7 +18,7 @@ const css = `
 .pl-screen .say::before { content: '› '; color: var(--c); }
 .pl-screen .key { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line);
   font-family: var(--display); font-weight: 760; font-size: 33px; line-height: 1.05; letter-spacing: -0.02em; color: var(--c); }
-.pl-screen .note { margin-top: 6px; font-size: 19.5px; line-height: 1.22; color: var(--ink-2); }
+.pl-screen .note { margin-top: 6px; min-height: calc(var(--note-lines, 1) * 1.22em); font-size: 19.5px; line-height: 1.22; color: var(--ink-2); }
 
 .pl-rail { position: relative; height: 100%; }
 .pl-rail .line { position: absolute; left: calc(100% / var(--n) / 2); right: calc(100% / var(--n) / 2); top: 50%; height: 4px; margin-top: -2px;
@@ -111,7 +111,7 @@ function render(spec, h) {
 
   return `
   <div class="pl-cols" style="--n:${n}">${chips}</div>
-  <div class="pl-cols pl-screens" style="--n:${n}">${screens}</div>
+  <div class="pl-cols pl-screens" style="--n:${n};--note-lines:${d.noteLines || 1}">${screens}</div>
   <div style="--n:${n}">${rail}</div>
   <section class="card pl-log">
     <div class="top"><h2>${h.esc(d.log.title)}</h2><div class="label">${h.esc(d.log.tag)}</div></div>

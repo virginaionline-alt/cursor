@@ -115,6 +115,7 @@ h1 {
 h1 em {
   font-style: normal;
   color: var(--accent);
+  white-space: nowrap;
 }
 
 .sub {
@@ -267,6 +268,8 @@ h1 em {
 .mark {
   padding: 0 0.14em;
   border-radius: 0.16em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
   color: var(--accent-ink);
   background: linear-gradient(var(--accent), var(--accent)) no-repeat left center / calc(var(--p, 1) * 100%) 100%;
 }

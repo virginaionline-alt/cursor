@@ -1,0 +1,34 @@
+You can run an AI model on your own laptop tonight, for free.
+
+No subscription.
+
+No API key.
+
+Two tools do it.
+
+1. [Ollama] ★ 188k: the engine
+└ Downloads a model and runs it on your machine.
+└ Works on macOS, Windows and Linux.
+└ One command: ollama run gemma4
+
+2. [Open WebUI] ★ 160k: the chat
+└ A chat window in your browser for your local models.
+└ Built to run entirely offline.
+└ Needs Python 3.12. Run: pip install open-webui, then open-webui serve
+└ Then open http://localhost:8080
+
+3. Start small
+└ The small Gemma 4 variant (gemma4:e2b) is a 7.2 GB download.
+└ Ollama recommends about 8 GB of memory for it.
+
+A laptop model is smaller than the big cloud ones, so expect simpler answers.
+
+But your prompts never leave your machine.
+
+Checked against both projects' GitHub pages on 28 November 2026.
+
+Repost ♻️ to help someone who wants private AI without a bill.
+
+P.S. What would you ask a model that never leaves your laptop?
+
+Follow Md Taufique Alam for weekly AI automation.

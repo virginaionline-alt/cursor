@@ -1,15 +1,15 @@
 You don't need a paid platform to build an AI agent.
 
-7 open-source repos cover most of it.
+7 repos on GitHub cover most of it.
 
-671k GitHub stars between them.
+671k stars between them.
 
 Sorted by how you like to build:
 
 VISUAL BUILDERS
 
 [n8n] ★ 212k
-└ Workflow automation with native AI and 400+ integrations.
+└ Workflow automation with native AI. Self-host it or use their cloud.
 
 [Dify] ★ 162k
 └ Agentic workflows and RAG pipelines in one workspace.
@@ -35,9 +35,11 @@ VOICE
 
 Star counts are from GitHub on 28 November 2026.
 
-Open source does not always mean free for business use.
+Not all seven are open source in the strict sense.
 
-Read each license before you build on it.
+n8n is fair-code, and Dify adds its own conditions.
+
+Read each license before you build a business on it.
 
 Repost ♻️ to help someone who is about to pay for an agent builder.
 

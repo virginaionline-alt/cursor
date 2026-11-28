@@ -1,0 +1,69 @@
+{
+  "template": "versus",
+  "glyph": "flow",
+  "title": "n8n: cloud or {self-hosted}?",
+  "subtitle": "Same product, two ways to run it. Check these before you choose.",
+  "contentTop": 204,
+  "data": {
+    "checkLabel": "The check",
+    "winLabel": "BETTER FIT",
+    "sides": [
+      { "name": "n8n Cloud", "icon": "zap", "color": "sky" },
+      { "name": "Self-hosted", "icon": "database", "color": "mint" }
+    ],
+    "rows": [
+      {
+        "name": "Cost",
+        "question": "What do you pay as your runs grow?",
+        "cells": ["A paid plan with a quota of workflow executions.", "The Community edition is free. You pay for the server."],
+        "winner": 1
+      },
+      {
+        "name": "Setup",
+        "question": "Who runs the server and the updates?",
+        "cells": ["Sign up and build. n8n runs it for you.", "You run the server, the updates and the backups."],
+        "winner": 0
+      },
+      {
+        "name": "Control",
+        "question": "Where does the data live? What can code do?",
+        "cells": ["Runs on n8n's servers. No external npm modules in the Code node.", "Runs on your own server, under your own rules."],
+        "winner": 1
+      }
+    ],
+    "pilot": {
+      "name": "Choose",
+      "text": "Pick by who will maintain it, not by price alone.",
+      "steps": ["No ops person: Cloud", "High volume: self-host", "Strict data rules: self-host"]
+    },
+    "verdict": {
+      "label": "The split",
+      "text": "Start on {Cloud}. Self-host when {volume or data rules} demand it."
+    }
+  },
+  "caption": {
+    "hook": "Self-hosted n8n is free. That does not make it the cheaper choice.",
+    "lines": [
+      "It is the same product, run two ways.",
+      "Three checks decide which one fits you."
+    ],
+    "sections": [
+      {
+        "items": [
+          { "text": "1. Cost", "sub": ["Cloud is a paid plan with a quota of workflow executions.", "One execution is one run of a workflow.", "The self-hosted Community edition is free. You pay for the server."] },
+          { "text": "2. Setup", "sub": ["On Cloud you sign up and build.", "Self-hosted means you run the server, the updates and the backups."] },
+          { "text": "3. Control", "sub": ["Self-hosted runs on your own server, under your own rules.", "On Cloud, the Code node cannot import external npm modules."] },
+          { "text": "4. Choose", "sub": ["No one to maintain a server? Cloud.", "High volume or strict data rules? Self-host."] }
+        ]
+      }
+    ],
+    "outro": [
+      "One thing people miss:",
+      "The free edition is licensed for your own internal business use.",
+      "Read n8n's Sustainable Use License before you resell it to clients.",
+      "Checked against n8n's docs on 28 November 2026."
+    ],
+    "repost": "to help someone choosing between the two this week.",
+    "ps": "Are you on Cloud or self-hosted, and would you switch?"
+  }
+}

@@ -1,0 +1,37 @@
+You can build a voice agent without a single paid API.
+
+Every call is the same four jobs.
+
+There is an open-source repo for each one.
+
+And one framework that connects them.
+
+1. Listen: [Silero VAD] ★ 10.8k
+└ Detects when the caller starts and stops speaking.
+
+2. Transcribe: [faster-whisper] ★ 27.1k
+└ Runs OpenAI's Whisper models on your own machine.
+
+3. Think: [Ollama] ★ 188k
+└ Runs the language model locally.
+
+4. Speak: [Piper] ★ 6.4k
+└ Fast, local text to speech.
+
+The glue: [Pipecat] ★ 17.5k
+└ An open-source Python framework for real-time voice agents.
+└ It has built-in support for all four.
+
+Free does not mean fast.
+
+Measure the delay on your own hardware before a client hears it.
+
+Piper is GPL-3.0, so check the licenses before you ship.
+
+Star counts are from GitHub on 28 November 2026.
+
+Repost ♻️ to help someone pricing their first voice agent.
+
+P.S. Would you run a client's calls on local models?
+
+Follow Md Taufique Alam for weekly AI automation.

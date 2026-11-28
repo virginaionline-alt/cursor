@@ -1,0 +1,81 @@
+{
+  "template": "pipeline",
+  "glyph": "headset",
+  "title": "Build a voice agent from {open-source repos}",
+  "subtitle": "Four jobs in every call. One repo for each.",
+  "data": {
+    "noteLines": 2,
+    "steps": [
+      {
+        "name": "Listen",
+        "icon": "ear",
+        "color": "sky",
+        "line": "Detect when the caller starts and stops speaking.",
+        "key": "Silero VAD",
+        "keyNote": "★ 10.8k stars"
+      },
+      {
+        "name": "Transcribe",
+        "icon": "mic",
+        "color": "violet",
+        "line": "Turn the caller's speech into text, locally.",
+        "key": "Whisper",
+        "keyNote": "★ 27.1k stars (faster-whisper)"
+      },
+      {
+        "name": "Think",
+        "icon": "bot",
+        "color": "amber",
+        "line": "Write the reply with a local language model.",
+        "key": "Ollama",
+        "keyNote": "★ 188k stars"
+      },
+      {
+        "name": "Speak",
+        "icon": "speaker",
+        "color": "mint",
+        "line": "Turn the reply back into a voice.",
+        "key": "Piper",
+        "keyNote": "★ 6.4k stars"
+      }
+    ],
+    "log": {
+      "title": "Pipecat connects all four",
+      "tag": "★ 17.5k · one caller turn",
+      "lines": [
+        { "dir": "out", "label": "Listen", "text": "Caller stops talking. Silence detected." },
+        { "dir": "out", "label": "Transcribe", "text": "Speech becomes text: \"Any slots on Tuesday?\"" },
+        { "dir": "out", "label": "Think", "text": "The local model writes a short reply." },
+        { "dir": "out", "label": "Speak", "text": "Caller hears: \"Yes, 3 pm is free.\"" }
+      ],
+      "meter": { "label": "One turn", "value": 0.6, "working": "THINKING", "done": "ANSWERED" }
+    }
+  },
+  "caption": {
+    "hook": "You can build a voice agent without a single paid API.",
+    "lines": [
+      "Every call is the same four jobs.",
+      "There is an open-source repo for each one.",
+      "And one framework that connects them."
+    ],
+    "sections": [
+      {
+        "items": [
+          { "text": "1. Listen: [Silero VAD] ★ 10.8k", "sub": ["Detects when the caller starts and stops speaking."] },
+          { "text": "2. Transcribe: [faster-whisper] ★ 27.1k", "sub": ["Runs OpenAI's Whisper models on your own machine."] },
+          { "text": "3. Think: [Ollama] ★ 188k", "sub": ["Runs the language model locally."] },
+          { "text": "4. Speak: [Piper] ★ 6.4k", "sub": ["Fast, local text to speech."] },
+          { "text": "The glue: [Pipecat] ★ 17.5k", "sub": ["An open-source Python framework for real-time voice agents.", "It has built-in support for all four."] }
+        ]
+      }
+    ],
+    "outro": [
+      "Free does not mean fast.",
+      "Measure the delay on your own hardware before a client hears it.",
+      "Piper is GPL-3.0, so check the licenses before you ship.",
+      "Star counts are from GitHub on 28 November 2026."
+    ],
+    "repost": "to help someone pricing their first voice agent.",
+    "ps": "Would you run a client's calls on local models?"
+  }
+}
