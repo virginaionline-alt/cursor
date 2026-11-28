@@ -1,0 +1,73 @@
+{
+  "template": "stats",
+  "glyph": "timer",
+  "title": "Measure voice AI latency {correctly}",
+  "subtitle": "Time one turn the way the caller hears it.",
+  "chip": "EXAMPLE CALL",
+  "data": {
+    "hero": {
+      "label": "Time to first audio",
+      "value": 980,
+      "unit": "ms",
+      "note": "Last word in, first sound out."
+    },
+    "gauge": {
+      "label": "How it feels",
+      "value": 0.98,
+      "max": 2,
+      "fmt": "dec2",
+      "unit": "s",
+      "minLabel": "0",
+      "maxLabel": "2s",
+      "markAt": 1,
+      "markLabel": "TARGET",
+      "pill": "Aim for under 1 second"
+    },
+    "breakdown": {
+      "title": "Where the time goes",
+      "tag": "One turn, stage by stage",
+      "unit": "ms",
+      "rows": [
+        { "icon": "mic", "name": "Start", "desc": "Caller stops speaking", "value": 220, "color": "sky" },
+        { "icon": "bot", "name": "Model", "desc": "Generating the response", "value": 430, "color": "violet" },
+        { "icon": "wave", "name": "Speech", "desc": "Audio reaches the caller", "value": 330, "color": "mint" }
+      ]
+    },
+    "review": {
+      "label": "Review every week",
+      "items": [
+        { "value": 980, "unit": "ms", "text": "the typical turn" },
+        { "value": 1640, "unit": "ms", "text": "the slowest turns" }
+      ]
+    },
+    "quote": {
+      "label": "The rule",
+      "text": "From {silence} to {sound}."
+    }
+  },
+  "caption": {
+    "hook": "Your voice agent is slower than your dashboard says.",
+    "lines": [
+      "Most teams time the model and stop there.",
+      "The caller is timing something else.",
+      "They count from their last word to the first sound back.",
+      "Here is how to measure that:"
+    ],
+    "sections": [
+      {
+        "items": [
+          { "text": "Step 1: Start the clock.", "sub": ["Mark the moment the caller stops speaking.", "Not the moment your code gets the transcript."] },
+          { "text": "Step 2: Time the model.", "sub": ["Capture how long it spends generating the response."] },
+          { "text": "Step 3: Time the speech.", "sub": ["Measure the delay until audio reaches the caller.", "Not until your server sends it."] },
+          { "text": "Step 4: Review it.", "sub": ["Track the typical turn.", "Then track the slowest calls. Those are the ones callers notice."] }
+        ]
+      }
+    ],
+    "outro": [
+      "The numbers in the graphic are from an example call.",
+      "Run this on your own calls and the slow stage shows itself."
+    ],
+    "repost": "to help someone building a voice agent.",
+    "ps": "Which stage is slowest in your stack?"
+  }
+}

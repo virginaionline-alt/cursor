@@ -1,0 +1,35 @@
+Don't replace your front desk with a voice agent.
+
+Split the phone line instead.
+
+Some calls are routine. Some need a person.
+
+Four checks tell you which is which.
+
+1. Volume
+└ Measure how many calls can be handled routinely.
+└ Booking, hours, order status. That is the AI's share.
+
+2. Complexity
+└ Identify the cases that need judgment or empathy.
+└ Those stay with your team.
+
+3. Coverage
+└ Compare hours, callback time and queue limits.
+└ A voice agent picks up at 2 am. Your team should not have to.
+
+4. Pilot
+└ Test one narrow role first.
+└ Track caller experience before you widen it.
+
+AI takes the routine calls.
+
+People keep the judgment calls.
+
+Keep a human one transfer away, always.
+
+Repost ♻️ to help a business owner who is drowning in calls.
+
+P.S. Which calls would you never hand to an AI?
+
+Follow Tech with Taufique for weekly AI automation.

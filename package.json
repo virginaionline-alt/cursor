@@ -1,0 +1,16 @@
+{
+  "name": "infographic-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turns a JSON post spec into an animated infographic (GIF, MP4, PNG) and a caption.",
+  "scripts": {
+    "build": "node src/build.js",
+    "stills": "node src/build.js --only png,html"
+  },
+  "dependencies": {
+    "playwright": "^1.50.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

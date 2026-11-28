@@ -1,0 +1,35 @@
+Your chatbot prompt will fail on a phone call.
+
+A caller can't scroll back.
+
+They can't re-read a long answer.
+
+So a voice prompt has to be written for the ear.
+
+Four rules I use:
+
+1. Role
+└ Set a clear purpose and service scope.
+└ "You book repair visits. Nothing else."
+
+2. Questions
+└ Ask one simple question at a time.
+└ Three questions in one breath gets you one answer.
+
+3. Confirmation
+└ Read back the details that affect the outcome.
+└ Dates, times, addresses, amounts.
+
+4. Tone
+└ Use short sentences and natural phrasing.
+└ "You're all set" beats "successfully scheduled".
+
+Then call it yourself.
+
+You will hear the problems before any caller does.
+
+Repost ♻️ to help someone writing their first voice agent.
+
+P.S. What is the worst thing a phone bot has said to you?
+
+Follow Tech with Taufique for weekly AI automation.

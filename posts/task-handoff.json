@@ -1,0 +1,77 @@
+{
+  "template": "pipeline",
+  "glyph": "route",
+  "title": "Hand off a long task {without losing it}",
+  "subtitle": "Four moments every long-running MCP task needs.",
+  "data": {
+    "steps": [
+      {
+        "name": "Request",
+        "icon": "send",
+        "color": "sky",
+        "line": "Send the task and its expected result.",
+        "key": "Task + goal",
+        "keyNote": "Define done first."
+      },
+      {
+        "name": "Reference",
+        "icon": "tag",
+        "color": "violet",
+        "line": "Keep the identifier needed for task updates.",
+        "key": "Task ID",
+        "keyNote": "Saved with the job."
+      },
+      {
+        "name": "Progress",
+        "icon": "progress",
+        "color": "amber",
+        "line": "Show meaningful status without duplicate work.",
+        "key": "Status",
+        "keyNote": "Ask. Don't re-send."
+      },
+      {
+        "name": "Completion",
+        "icon": "done",
+        "color": "mint",
+        "line": "Verify the result before starting dependent steps.",
+        "key": "Verified",
+        "keyNote": "Then the next step."
+      }
+    ],
+    "log": {
+      "title": "One task, start to finish",
+      "tag": "Example handoff",
+      "lines": [
+        { "dir": "out", "label": "Request", "text": "Export Q3 invoices. Done = one CSV per client." },
+        { "dir": "in", "label": "Reference", "text": "Task ID received and saved with the job." },
+        { "dir": "in", "label": "Progress", "text": "Working: 7 of 12 clients exported." },
+        { "dir": "in", "label": "Completion", "text": "12 files checked. Start the email step." }
+      ],
+      "meter": { "label": "The task", "value": 0.58, "working": "WORKING", "done": "VERIFIED" }
+    }
+  },
+  "caption": {
+    "hook": "Your agent started a 20-minute job and forgot about it.",
+    "lines": [
+      "Long tasks are where agent workflows quietly break.",
+      "The work runs. Nobody is holding the thread.",
+      "A handoff needs four moments."
+    ],
+    "sections": [
+      {
+        "items": [
+          { "text": "1. Request", "sub": ["Send the task and its expected result.", "Say what done looks like before it starts."] },
+          { "text": "2. Reference", "sub": ["Keep the identifier needed for task updates.", "Lose it and your only option is to run the job again."] },
+          { "text": "3. Progress", "sub": ["Show meaningful status without duplicate work.", "Ask for an update. Don't re-send the task."] },
+          { "text": "4. Completion", "sub": ["Verify the result before starting dependent steps.", "Finished is not the same as correct."] }
+        ]
+      }
+    ],
+    "outro": [
+      "Miss one of the four and the job either runs twice or never lands.",
+      "The example in the graphic is an invoice export. The pattern is the same for any long job."
+    ],
+    "repost": "to help someone whose agent keeps dropping long jobs.",
+    "ps": "Which of the four does your workflow skip?"
+  }
+}

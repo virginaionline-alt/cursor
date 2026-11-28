@@ -1,0 +1,69 @@
+{
+  "template": "versus",
+  "glyph": "headset",
+  "title": "AI voice or {human} intake?",
+  "subtitle": "Four checks before a voice agent answers your phone line.",
+  "contentTop": 204,
+  "data": {
+    "checkLabel": "The check",
+    "winLabel": "BETTER FIT",
+    "sides": [
+      { "name": "AI voice", "icon": "bot", "color": "sky" },
+      { "name": "Human team", "icon": "user", "color": "amber" }
+    ],
+    "rows": [
+      {
+        "name": "Volume",
+        "question": "How many calls can be handled routinely?",
+        "cells": ["Takes every routine call at the same time.", "Limited by how many people are on shift."],
+        "winner": 0
+      },
+      {
+        "name": "Complexity",
+        "question": "Which cases need judgment or empathy?",
+        "cells": ["Follows the script and hands off when unsure.", "Reads the caller and handles the exceptions."],
+        "winner": 1
+      },
+      {
+        "name": "Coverage",
+        "question": "Compare hours, callback time and queues.",
+        "cells": ["Answers at 2 am with no queue.", "Office hours, then callbacks the next day."],
+        "winner": 0
+      }
+    ],
+    "pilot": {
+      "name": "Pilot",
+      "text": "Test a narrow role and track caller experience.",
+      "steps": ["One call type", "A human one transfer away", "Listen to real calls weekly"]
+    },
+    "verdict": {
+      "label": "The split",
+      "text": "AI takes the {routine calls}. People keep the {judgment calls}."
+    }
+  },
+  "caption": {
+    "hook": "Don't replace your front desk with a voice agent.",
+    "lines": [
+      "Split the phone line instead.",
+      "Some calls are routine. Some need a person.",
+      "Four checks tell you which is which."
+    ],
+    "sections": [
+      {
+        "items": [
+          { "text": "1. Volume", "sub": ["Measure how many calls can be handled routinely.", "Booking, hours, order status. That is the AI's share."] },
+          { "text": "2. Complexity", "sub": ["Identify the cases that need judgment or empathy.", "Those stay with your team."] },
+          { "text": "3. Coverage", "sub": ["Compare hours, callback time and queue limits.", "A voice agent picks up at 2 am. Your team should not have to."] },
+          { "text": "4. Pilot", "sub": ["Test one narrow role first.", "Track caller experience before you widen it."] }
+        ]
+      }
+    ],
+    "outro": [
+      "AI takes the routine calls.",
+      "People keep the judgment calls.",
+      "Keep a human one transfer away, always."
+    ],
+    "repost": "to help a business owner who is drowning in calls.",
+    "ps": "Which calls would you never hand to an AI?"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "template": "rules",
+  "glyph": "wave",
+  "title": "Write a voice AI prompt for the {ear}",
+  "subtitle": "A caller can't re-read. Four rules, with the fix for each.",
+  "data": {
+    "rows": [
+      {
+        "icon": "target",
+        "name": "Role",
+        "color": "sky",
+        "text": "Set a clear purpose and service scope.",
+        "where": "IN THE PROMPT",
+        "bad": "You are a helpful assistant.",
+        "good": "You book repair visits for a plumbing company. Nothing else."
+      },
+      {
+        "icon": "message",
+        "name": "Questions",
+        "color": "violet",
+        "text": "Ask one simple question at a time.",
+        "where": "ON THE CALL",
+        "bad": "Can I get your name, address and a good time?",
+        "good": "What's your first name?"
+      },
+      {
+        "icon": "shield",
+        "name": "Confirmation",
+        "color": "mint",
+        "text": "Read back details that affect the outcome.",
+        "where": "ON THE CALL",
+        "bad": "Okay, you're booked.",
+        "good": "That's Tuesday at 3 pm. Is that right?"
+      },
+      {
+        "icon": "wave",
+        "name": "Tone",
+        "color": "amber",
+        "text": "Use short sentences and natural phrasing.",
+        "where": "ON THE CALL",
+        "bad": "Your appointment has been successfully scheduled.",
+        "good": "You're all set."
+      }
+    ]
+  },
+  "caption": {
+    "hook": "Your chatbot prompt will fail on a phone call.",
+    "lines": [
+      "A caller can't scroll back.",
+      "They can't re-read a long answer.",
+      "So a voice prompt has to be written for the ear.",
+      "Four rules I use:"
+    ],
+    "sections": [
+      {
+        "items": [
+          { "text": "1. Role", "sub": ["Set a clear purpose and service scope.", "\"You book repair visits. Nothing else.\""] },
+          { "text": "2. Questions", "sub": ["Ask one simple question at a time.", "Three questions in one breath gets you one answer."] },
+          { "text": "3. Confirmation", "sub": ["Read back the details that affect the outcome.", "Dates, times, addresses, amounts."] },
+          { "text": "4. Tone", "sub": ["Use short sentences and natural phrasing.", "\"You're all set\" beats \"successfully scheduled\"."] }
+        ]
+      }
+    ],
+    "outro": [
+      "Then call it yourself.",
+      "You will hear the problems before any caller does."
+    ],
+    "repost": "to help someone writing their first voice agent.",
+    "ps": "What is the worst thing a phone bot has said to you?"
+  }
+}

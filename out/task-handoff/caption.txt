@@ -1,0 +1,33 @@
+Your agent started a 20-minute job and forgot about it.
+
+Long tasks are where agent workflows quietly break.
+
+The work runs. Nobody is holding the thread.
+
+A handoff needs four moments.
+
+1. Request
+└ Send the task and its expected result.
+└ Say what done looks like before it starts.
+
+2. Reference
+└ Keep the identifier needed for task updates.
+└ Lose it and your only option is to run the job again.
+
+3. Progress
+└ Show meaningful status without duplicate work.
+└ Ask for an update. Don't re-send the task.
+
+4. Completion
+└ Verify the result before starting dependent steps.
+└ Finished is not the same as correct.
+
+Miss one of the four and the job either runs twice or never lands.
+
+The example in the graphic is an invoice export. The pattern is the same for any long job.
+
+Repost ♻️ to help someone whose agent keeps dropping long jobs.
+
+P.S. Which of the four does your workflow skip?
+
+Follow Tech with Taufique for weekly AI automation.

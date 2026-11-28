@@ -1,0 +1,76 @@
+{
+  "template": "duo",
+  "glyph": "layers",
+  "title": "MCP skills and tools do {different jobs}",
+  "subtitle": "One tells the agent how. The other does the work.",
+  "data": {
+    "cards": [
+      {
+        "name": "Skill",
+        "tag": "THE HOW",
+        "color": "sky",
+        "code": "skill: invoice-follow-up",
+        "codeNote": "instructions",
+        "bullets": [
+          "{Reusable instructions and examples} the agent reads first.",
+          "Covers the order, the rules and the edge cases."
+        ],
+        "when": "The agent keeps doing a job the wrong way.",
+        "panel": {
+          "type": "doc",
+          "title": "WHAT IT HOLDS",
+          "lines": ["When to chase an invoice", "Which tone to use", "An example email", "What to check first"]
+        }
+      },
+      {
+        "name": "Tool",
+        "tag": "THE DO",
+        "color": "lime",
+        "code": "tool: send_email(to, subject, body)",
+        "codeNote": "action",
+        "bullets": [
+          "{Performs one specific action} when it is invoked.",
+          "Hands back a result the agent can read."
+        ],
+        "when": "The agent has to change something outside the chat.",
+        "panel": {
+          "type": "flow",
+          "title": "WHAT IT DOES",
+          "steps": [
+            { "icon": "bot", "text": "Agent calls it" },
+            { "icon": "zap", "text": "The action runs" },
+            { "icon": "done", "text": "A result comes back" }
+          ]
+        }
+      }
+    ],
+    "foot": [
+      { "name": "Pair", "text": "Use the instructions to guide how the actions fit together." },
+      { "name": "Verify", "text": "Check the resulting changes before calling the job done." }
+    ]
+  },
+  "caption": {
+    "hook": "Skills and tools are not the same thing in MCP.",
+    "lines": [
+      "People keep adding tools when the agent needs a skill.",
+      "Or writing a long skill when it needs a tool.",
+      "They do different jobs."
+    ],
+    "sections": [
+      {
+        "items": [
+          { "text": "1. Skill", "sub": ["Provides reusable instructions and examples.", "It tells the agent how the job is done."] },
+          { "text": "2. Tool", "sub": ["Performs a specific action when invoked.", "It does one thing and reports back."] },
+          { "text": "3. Pair", "sub": ["Use the instructions to guide how the actions fit together.", "A skill with no tools can only talk. Tools with no skill guess the order."] },
+          { "text": "4. Verify", "sub": ["Check the resulting changes before calling the job done.", "\"The tool returned OK\" is not the same as \"the email went out\"."] }
+        ]
+      }
+    ],
+    "outro": [
+      "Agent doing the job the wrong way? Write a skill.",
+      "Agent unable to do the job at all? Give it a tool."
+    ],
+    "repost": "to help someone setting up their first MCP server.",
+    "ps": "Which one are you missing right now, the how or the do?"
+  }
+}

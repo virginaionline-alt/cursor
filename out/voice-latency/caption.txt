@@ -1,0 +1,34 @@
+Your voice agent is slower than your dashboard says.
+
+Most teams time the model and stop there.
+
+The caller is timing something else.
+
+They count from their last word to the first sound back.
+
+Here is how to measure that:
+
+Step 1: Start the clock.
+└ Mark the moment the caller stops speaking.
+└ Not the moment your code gets the transcript.
+
+Step 2: Time the model.
+└ Capture how long it spends generating the response.
+
+Step 3: Time the speech.
+└ Measure the delay until audio reaches the caller.
+└ Not until your server sends it.
+
+Step 4: Review it.
+└ Track the typical turn.
+└ Then track the slowest calls. Those are the ones callers notice.
+
+The numbers in the graphic are from an example call.
+
+Run this on your own calls and the slow stage shows itself.
+
+Repost ♻️ to help someone building a voice agent.
+
+P.S. Which stage is slowest in your stack?
+
+Follow Tech with Taufique for weekly AI automation.

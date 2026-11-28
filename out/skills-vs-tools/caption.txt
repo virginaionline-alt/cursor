@@ -1,0 +1,33 @@
+Skills and tools are not the same thing in MCP.
+
+People keep adding tools when the agent needs a skill.
+
+Or writing a long skill when it needs a tool.
+
+They do different jobs.
+
+1. Skill
+└ Provides reusable instructions and examples.
+└ It tells the agent how the job is done.
+
+2. Tool
+└ Performs a specific action when invoked.
+└ It does one thing and reports back.
+
+3. Pair
+└ Use the instructions to guide how the actions fit together.
+└ A skill with no tools can only talk. Tools with no skill guess the order.
+
+4. Verify
+└ Check the resulting changes before calling the job done.
+└ "The tool returned OK" is not the same as "the email went out".
+
+Agent doing the job the wrong way? Write a skill.
+
+Agent unable to do the job at all? Give it a tool.
+
+Repost ♻️ to help someone setting up their first MCP server.
+
+P.S. Which one are you missing right now, the how or the do?
+
+Follow Tech with Taufique for weekly AI automation.
