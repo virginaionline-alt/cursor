@@ -91,7 +91,7 @@ const TEMPLATES = [
     },
     use: 'Exactly 4 rules or habits, each with a weak version struck out and a better version typed in.',
     notes: [
-      'Row i starts at 400 + i × 1900 ms. Inside a row: left side rises at +0, the weak line fades in at +300, the strike draws at +800, the tick pops at +1050, the better line types from +1100.',
+      'Row i (counting from 0) starts at 400 + i × 1900 ms. Inside a row: left side rises at +0, the weak line fades in at +300, the strike draws at +800, the tick pops at +1050, the better line types from +1100.',
       'The rail on the left starts at 400 ms and fills over rows × 1900 ms.',
       'Typing time for the better line: 650 ms for a short line, up to 900 ms for a long one.',
       'The example shows 2 rows; write 4.',
@@ -106,7 +106,7 @@ const TEMPLATES = [
     },
     use: 'Two options compared on exactly 3 checks, then a "how to choose" row and a one-line verdict.',
     notes: [
-      'Row i starts at 500 + i × 1500 ms. The winning cell gets class "win" and style="--win:1"; its border lights at +850 and the BETTER FIT tag pops at +950. The other cell keeps --win:0 and an empty "meh" div.',
+      'Row i (counting from 0) starts at 500 + i × 1500 ms. The winning cell gets class "win" and style="--win:1"; its border lights at +850 and the BETTER FIT tag pops at +950. The other cell keeps --win:0 and an empty "meh" div.',
       'After the rows: the choose row rises 200 ms after the last row slot ends, its chips pop one by one, and the verdict highlights wipe in 1500 ms later.',
       'The example shows 2 rows; write 3.',
       'Be fair: each side should win at least one check, or say why it cannot.',
@@ -118,7 +118,7 @@ const TEMPLATES = [
     post: 'local-ai',
     use: 'Two tools or concepts that work as a pair, each in its own big card, plus two short closing cards.',
     notes: [
-      'Card i starts at 300 + i × 3300 ms: the command types at +0, its chip pops at +700, bullets rise from +800 (330 ms apart), the "use it when" box follows, panel items appear from +1000.',
+      'Card i (0 or 1) starts at 300 + i × 3300 ms: the command types at +0, its chip pops at +700, bullets rise from +800 (330 ms apart), the "use it when" box follows, panel items appear from +1000.',
       'The two closing cards rise after both big cards (first at 300 + 2 × 3300 + 200).',
       'A panel is either a numbered list ("du-doc" lines) or a 3-step flow ("du-node" with "du-link" between). The example shows one of each.',
       'A command starting with "$ " or "label: " gets its prefix in <b> and the rest typed.',
@@ -130,8 +130,8 @@ const TEMPLATES = [
     post: 'voice-stack',
     use: 'Exactly 4 steps that happen in order, with one example run shown as a log underneath.',
     notes: [
-      'Step i starts at 400 + i × 1900 ms: its chip pulses, the mono line types at +100, the key word rises at +850, the stop on the rail pops at +0, and log line i appears at +450.',
-      'The rail fill runs from 400 ms for 3 × 1900 ms.',
+      'Step i (counting from 0) starts at 400 + i × 1900 ms: its chip pulses, the mono line types at +100, the key word rises at +850, the stop on the rail pops at +0, and log line i appears at +450.',
+      'The rail fill runs from 400 ms for 3 × 1900 ms. Keep --full:726px on it: that is the rail length for 4 steps.',
       'The meter fills part-way during step 3 and completes at step 4.',
       'Budgets: step name ≤ 11 characters, mono line ≤ 52, key ≤ 11, note ≤ 30, log line ≤ 52.',
     ],
@@ -143,8 +143,8 @@ const TEMPLATES = [
     notes: [
       'The 3 breakdown bars form a waterfall: for each bar, --x is the sum of the earlier values as a percent of the total, and --w is its own share.',
       'Gauge: keep the arc path as it is. Set --v to value ÷ max. Keep the TARGET tick at the top by choosing max = 2 × target.',
-      'Timing: hero number 300 ms, gauge 500 ms, breakdown row i at 2300 + i × 780 ms, the two review numbers after the rows, then the rule highlights.',
-      'If the numbers are illustrative, say so in the chip (for example "EXAMPLE CALL").',
+      'Timing: hero number 300 ms, gauge 500 ms, breakdown row i (counting from 0) at 2300 + i × 780 ms, the two review numbers at 4890 and 5210 ms, the rule highlights at 5990 and 6470 ms.',
+      'If the numbers are illustrative or from one personal setup, say so in the tag: EXAMPLE, or EXAMPLE plus one noun ("EXAMPLE CALL").',
       'Budgets: hero note ≤ 32 characters, row name ≤ 10, row text ≤ 26, rule ≤ 28 with 1 or 2 highlighted words.',
     ],
   },
@@ -181,7 +181,7 @@ ${baseCss}
 <p class="sub">One line that says what the reader gets.</p>
 </div>
 </header>
-<!-- optional tag, top right: <div class="hd-chip"><i></i>EXAMPLE CALL</div> -->
+<!-- optional tag, shown top right on the subtitle line: <div class="hd-chip"><i></i>EXAMPLE CALL</div> -->
 <main class="content">
 <!-- TEMPLATE BODY goes here -->
 </main>
@@ -228,13 +228,15 @@ timings.
 
 Copy this file as the starting point of every post. Replace the UPPERCASE
 placeholders. The BASE css and the RUNTIME script must be copied exactly and
-completely: the animation stops working if any part is shortened.
+completely: the animation stops working if any part is shortened. Line
+breaks inside them do not matter.
 
 - \`DURATION_MS\`: loop length. Use the value given with the template.
 - \`tpl-TEMPLATE\`: the template name, for example \`tpl-list\`.
 - \`--accent\`: the brand highlight colour.
 - Title: wrap ONE phrase in \`<em>\`; it is shown in the accent colour and never breaks across lines, so keep it under 18 characters.
-- A title of 30 characters or fewer fits on one line: then add \`--content-top:204px\` to the canvas style so the body moves up. A longer title wraps to two lines: leave the default. Never let it reach three.
+- A title of 30 characters or fewer fits on one line: then add \`--content-top:204px\` to the inline style of the \`.canvas\` div (next to \`--accent\`) so the body moves up. A longer title wraps to two lines: leave the default. Never let it reach three.
+- Optional tag (\`hd-chip\`): it places itself at the right of the subtitle line. When you use it, keep the subtitle under 45 characters so the two do not meet.
 - Footer photo: use \`<img src="PHOTO_URL" alt="">\` in place of the initials span when a photo URL or data URI is available.
 
 \`\`\`html

@@ -40,10 +40,10 @@ Posts like this live on specific numbers: star counts, prices, sizes, dates. A w
 - Use facts the user gave you, or facts you can check right now on the official page (the repo, the vendor's docs or pricing page). Prefer the official page over a blog.
 - Put the date you checked next to anything that changes (star counts, prices): "GitHub stars · 28 Nov 2026".
 - If you cannot check a number, do not guess. Either leave it out, ask the user for it, or use an illustrative figure and label the graphic "EXAMPLE".
-- If you cannot browse at all, use the user's facts exactly as given, do not add numbers of your own, and list them under "Check before posting" as supplied by the user and not checked by you.
+- If you cannot browse, or the user asks you not to, use the user's facts exactly as given, do not add numbers of your own, and list them under "Check before posting" as supplied by the user and not checked by you.
 - Say "open source" only when you have seen that the license is one. Some popular projects call themselves fair-code or add their own conditions. When unsure, write "GitHub repos" or "free to self-host".
 - Do not recommend a repo that is archived. If you cannot check, tell the user to.
-- "No statistics" from the user means do not invent any. The post still has honest numbers of its own: how many steps, how many mistakes, how long something takes.
+- "No statistics" from the user means do not invent any. The post still has honest numbers of its own: how many steps, how many mistakes, how long something takes. Amounts and dates in a made-up example are fine too, as long as the graphic and the caption both call it an example.
 - You may simplify the user's wording so it fits the graphic. Never change what a fact says.
 
 ### 2. Pick the template
@@ -127,7 +127,7 @@ High volume? → Self-host.
 ```
 
 - `Step N:` + an instruction, then `↳` detail lines (1–4), each a complete short sentence.
-- `[Name] ★ count stars`, then `↳` what it does in plain words, then `→` its link. Every tool or repo you name gets its link.
+- `[Name] ★ count stars`, then `↳` what it does in plain words, then `→` its link. Every tool or repo you name gets its link. The star count is for GitHub repos only: for any other tool write just `[Name]` and link its official site.
 - A category header in CAPITALS on its own line.
 - `☒` for a catch or warning, `☑` for something that works or that you do.
 - `-` lists for raw data.
@@ -138,12 +138,12 @@ High volume? → Self-host.
 - One sentence per line, 4 to 10 words. Outside blocks, every sentence gets a blank line before the next. Never stack plain sentences directly under each other.
 - `↳` lines are short too: 10 words or fewer.
 - First person, present tense, plain words. Write "I" and "you".
-- A number every two or three lines: counts, prices, sizes, dates. Write numbers as digits ("6 repos", not "six repos").
+- A number every two or three lines: counts, prices, sizes, dates. Counts of things in the post are digits ("6 repos", "4 steps"). Small words in ordinary phrases can stay words ("one command", "two catches").
 - Explain a term the moment you use it, in a `↳` line.
 - No hype words (game-changing, insane, unlock, supercharge), no exclamation marks, no semicolons, no dashes used as pauses.
 - No emoji except ♻️ in the repost line. `★ ☑ ☒ ↳ →` are punctuation here, not decoration.
 - No hashtags, unless a paid partnership has to be disclosed.
-- Length: 150 to 300 words.
+- Length: about 150 to 300 words.
 - Credit people and sources by name when you use their work.
 
 **A complete example** (the graphic was a 4-step pipeline)
@@ -213,7 +213,7 @@ Write a new caption each time. The example shows the shape; do not reuse its sen
 - No line of the graphic is over its budget.
 - The HTML is complete: full base CSS, the template CSS, the body, the icons used, the full runtime.
 - Things appear in reading order, top to bottom.
-- In the caption, no two plain sentences sit directly under each other, and numbers are digits.
+- In the caption, no two plain sentences sit directly under each other, and counts are digits.
 - Nothing is copied from another creator's post. Same format is fine; their sentences, lists and artwork are not.
 
 ### 7. Deliver
@@ -222,7 +222,7 @@ Give the user, in this order:
 
 1. The HTML file. Where the chat can show a live preview (an artifact or canvas), use it. Otherwise give the file or one code block named `post.html`.
 2. The caption in a plain code block, so the symbols and line breaks copy cleanly.
-3. "Check before posting": each number with where it came from and the date, and anything you could not verify.
-4. One line on getting a GIF or video: open the HTML on a phone or laptop and screen-record one loop; or, on a computer with Node, Playwright and ffmpeg, save the skill's `scripts/capture.js` and run `node capture.js post.html` to get `post.gif`, `post.mp4` and `poster.png`.
+3. "Check before posting": each number with where it came from and the date, and anything you could not verify. Always include it, even when it is one line.
+4. One line on getting a GIF or video. You can say it without reading the script: "Open the HTML and screen-record one loop. Or, on a computer with Node, Playwright and ffmpeg, use the skill's `scripts/capture.js`: `node capture.js post.html` gives `post.gif`, `post.mp4` and `poster.png`."
 
-Keep the reply short around these. The user wants the post, not a description of it.
+Keep the reply short around these. The user wants the post, not a description of it. If the user asks for a different delivery (files only, no preview, caption first), do it their way.

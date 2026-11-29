@@ -127,6 +127,7 @@ caption rules themselves are in `skill/animated-infographic-post/SKILL.md`.
 | `skill/animated-infographic-post-portable.md` | One file for any AI chat. Upload or paste it, then write "Follow this skill. Topic: ...". |
 | `skill/animated-infographic-post/` | The same skill as a folder for Claude (`SKILL.md`, the kit, and an export script). |
 | `skill/animated-infographic-post.skill` | The folder packaged for installing in Claude. |
+| `skill/samples/invoice-workflow/` | A post that a smaller test model made from the skill file alone, as a reference for what to expect. |
 
 The chat gives you a single HTML file and the caption. To turn that HTML into
 a GIF, MP4 and PNG:

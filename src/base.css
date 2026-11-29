@@ -138,7 +138,8 @@ h1 em {
 .hd-chip {
   position: absolute;
   right: 56px;
-  top: var(--chip-top, 196px);
+  /* Sits on the subtitle line, whatever the title height. */
+  top: var(--chip-top, calc(var(--content-top, 262px) - 66px));
   display: flex;
   align-items: center;
   gap: 10px;

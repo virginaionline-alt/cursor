@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en" data-duration="10800">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How one n8n workflow books invoices</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap" rel="stylesheet">
+<style>
+/* ===== BASE: copy unchanged ===== */
+:root{--bg: #06070a;--panel: #0d0f15;--panel-2: #141821;--line: rgba(255,255,255,0.1);--line-2: rgba(255,255,255,0.17);--ink: #f5f7fb;--ink-2: #a9b1bf;--ink-3: #6e7686;--accent: #46d7ff;--accent-ink: #04202a;--sky: #6cc7ff;--mint: #5be3a4;--violet: #b59cff;--amber: #ffb651;--rose: #ff7d93;--lime: #cdee5b;--ok: #5be3a4;--bad: #ff6b7e;--display: 'Bricolage Grotesque','Geist',system-ui,sans-serif;--body: 'Geist',system-ui,sans-serif;--mono: 'Geist Mono',ui-monospace,monospace}
+*{box-sizing: border-box}
+html,body{margin: 0;background: #000}
+body{display: grid;justify-content: center}
+.canvas{position: relative;width: 1080px;height: 1350px;overflow: hidden;background: var(--bg);color: var(--ink);font-family: var(--body);font-size: 24px;line-height: 1.3;-webkit-font-smoothing: antialiased;font-variant-numeric: tabular-nums}
+.bg{position: absolute;inset: 0;background: radial-gradient(760px 420px at 88% -6%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 72%),radial-gradient(620px 420px at 0% 104%,color-mix(in srgb,var(--violet) 10%,transparent),transparent 70%)}
+.bg::after{content: '';position: absolute;inset: 0;background-image: linear-gradient(rgba(255,255,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.04) 1px,transparent 1px);background-size: 54px 54px;background-position: 27px 27px}
+.hd{position: absolute;left: 56px;right: 56px;top: 52px;display: flex;gap: 24px;align-items: flex-start}
+.glyph{flex: none;width: 86px;height: 86px;margin-top: 4px;border-radius: 23px;display: grid;place-items: center;color: var(--accent);background: linear-gradient(155deg,#1a2331,#0b0e14);border: 1px solid var(--line-2);box-shadow: 0 0 46px -10px color-mix(in srgb,var(--accent) 70%,transparent),inset 0 1px 0 rgba(255,255,255,0.12)}
+.glyph svg{width: 46px;height: 46px}
+.hd-text{flex: 1;min-width: 0}
+h1{margin: 0;font-family: var(--display);font-weight: 760;font-size: var(--title-size,60px);line-height: 1.03;letter-spacing: -0.022em}
+h1 em{font-style: normal;color: var(--accent);white-space: nowrap}
+.sub{margin: 13px 0 0;font-size: 27px;line-height: 1.25;color: var(--ink-2)}
+.sub b{color: var(--ink);font-weight: 600}
+.hd-chip{position: absolute;right: 56px;top: var(--chip-top,196px);display: flex;align-items: center;gap: 10px;height: 42px;padding: 0 18px;border-radius: 999px;border: 1px solid var(--line-2);background: rgba(13,15,21,0.9);font-family: var(--mono);font-size: 17px;letter-spacing: 0.14em;color: var(--ink)}
+.hd-chip i{width: 9px;height: 9px;border-radius: 50%;background: var(--mint);box-shadow: 0 0 12px var(--mint)}
+.content{position: absolute;left: 56px;right: 56px;top: var(--content-top,262px);bottom: 172px}
+.ft{position: absolute;left: 0;right: 0;bottom: 22px;display: flex;flex-direction: column;align-items: center;gap: 12px}
+.follow{display: flex;align-items: center;gap: 13px;height: 66px;padding: 0 30px 0 28px;border-radius: 999px;border: 2px solid rgba(255,255,255,0.86);background: rgba(6,7,10,0.82);font-family: var(--display);font-weight: 600;font-size: 25px;letter-spacing: -0.005em}
+.follow img,.follow .initials{width: 46px;height: 46px;border-radius: 50%;object-fit: cover;border: 2px solid var(--accent)}
+.follow .initials{display: grid;place-items: center;background: var(--accent);color: var(--accent-ink);font-size: 19px}
+.site{font-family: var(--mono);font-size: 16px;letter-spacing: 0.16em;color: var(--ink-3)}
+.card{position: relative;border-radius: 26px;border: 1px solid var(--line);background: linear-gradient(180deg,rgba(20,24,33,0.92),rgba(11,13,18,0.92));box-shadow: inset 0 1px 0 rgba(255,255,255,0.05)}
+.label{font-family: var(--mono);font-size: 17px;letter-spacing: 0.17em;text-transform: uppercase;color: var(--ink-2)}
+.num{display: grid;place-items: center;flex: none;width: 46px;height: 46px;border-radius: 13px;background: var(--c,var(--accent));color: #071018;font-family: var(--display);font-weight: 760;font-size: 26px}
+.tile{display: grid;place-items: center;flex: none;width: 56px;height: 56px;border-radius: 16px;color: var(--c,var(--accent));background: color-mix(in srgb,var(--c,var(--accent)) 14%,#0c0f15);border: 1px solid color-mix(in srgb,var(--c,var(--accent)) 38%,transparent)}
+.tile svg{width: 30px;height: 30px}
+.mark{padding: 0 0.14em;border-radius: 0.16em;-webkit-box-decoration-break: clone;box-decoration-break: clone;color: var(--accent-ink);background: linear-gradient(var(--accent),var(--accent)) no-repeat left center / calc(var(--p,1) * 100%) 100%}
+.mark[data-at]{color: color-mix(in srgb,var(--accent-ink) calc(var(--p,1) * 100%),var(--ink))}
+.c-sky{--c: var(--sky)}
+.c-mint{--c: var(--mint)}
+.c-violet{--c: var(--violet)}
+.c-amber{--c: var(--amber)}
+.c-rose{--c: var(--rose)}
+.c-lime{--c: var(--lime)}
+.c-accent{--c: var(--accent)}
+[data-a~='fade']{opacity: var(--p,1)}
+[data-a~='fadeout']{opacity: calc(1 - var(--p,1))}
+[data-a~='rise']{opacity: var(--p,1);transform: translateY(calc((1 - var(--p,1)) * 26px))}
+[data-a~='pop']{opacity: clamp(0,calc(var(--p,1) * 3),1);transform: scale(calc(0.82 + 0.18 * var(--p,1)))}
+[data-a~='bar']{width: calc(var(--p,1) * var(--w,100%))}
+[data-a~='wipe']{clip-path: inset(0 calc((1 - var(--p,1)) * 100%) 0 0)}
+[data-a~='draw']{stroke-dasharray: 1;stroke-dashoffset: calc(1 - var(--p,1))}
+[data-spot]{border-color: color-mix(in srgb,var(--c,var(--accent)) calc(var(--s,0) * 100%),var(--line));box-shadow: inset 0 1px 0 rgba(255,255,255,0.05),0 0 calc(var(--s,0) * 44px) calc(var(--s,0) * -6px) color-mix(in srgb,var(--c,var(--accent)) 75%,transparent)}
+/* ===== TEMPLATE CSS: pipeline ===== */
+.tpl-pipeline .content{display: grid;grid-template-rows: 60px 286px 58px 1fr}
+.pl-cols{display: grid;grid-template-columns: repeat(var(--n),1fr);gap: 14px}
+.pl-chip{display: flex;align-items: center;gap: 12px;padding: 0 12px;border-radius: 18px;border: 1.5px solid var(--line);background: #0c0e14;font-family: var(--display);font-weight: 700;font-size: 25px;letter-spacing: -0.01em}
+.pl-chip .num{width: 38px;height: 38px;border-radius: 11px;font-size: 22px}
+.pl-screens{padding-top: 26px}
+.pl-screen{position: relative;display: flex;flex-direction: column;padding: 18px 18px 20px;border-radius: 6px 6px 20px 20px;border: 1.5px solid color-mix(in srgb,var(--c) 38%,transparent);border-top: 3px solid var(--c);background: linear-gradient(180deg,color-mix(in srgb,var(--c) 9%,#0b0d12),#0a0c11)}
+.pl-screen::before{content: '';position: absolute;left: 50%;top: -29px;width: 2px;height: 26px;background: var(--c);opacity: 0.7}
+.pl-screen .say{font-family: var(--mono);font-size: 19.5px;line-height: 1.34;color: var(--ink)}
+.pl-screen .say::before{content: '› ';color: var(--c)}
+.pl-screen .key{margin-top: auto;padding-top: 14px;border-top: 1px solid var(--line);font-family: var(--display);font-weight: 760;font-size: 33px;line-height: 1.05;letter-spacing: -0.02em;color: var(--c)}
+.pl-screen .note{margin-top: 6px;min-height: calc(var(--note-lines,1) * 1.22em);font-size: 19.5px;line-height: 1.22;color: var(--ink-2)}
+.pl-rail{position: relative;height: 100%}
+.pl-rail .line{position: absolute;left: calc(100% / var(--n) / 2);right: calc(100% / var(--n) / 2);top: 50%;height: 4px;margin-top: -2px;border-radius: 2px;background: #1b1f29}
+.pl-rail .line i{display: block;height: 100%;width: calc(var(--p,1) * 100%);border-radius: 2px;background: linear-gradient(90deg,var(--sky),var(--violet),var(--amber),var(--mint));background-size: var(--full) 100%;box-shadow: 0 0 16px 1px color-mix(in srgb,var(--accent) 70%,transparent)}
+.pl-rail .stops{position: absolute;inset: 0}
+.pl-stop{display: grid;place-items: center}
+.pl-stop i{display: grid;place-items: center;width: 34px;height: 34px;border-radius: 50%;background: var(--c);color: #071018;box-shadow: 0 0 0 6px var(--bg),0 0 26px var(--c)}
+.pl-stop svg{width: 19px;height: 19px;stroke-width: 2.6}
+.pl-log{display: flex;flex-direction: column;padding: 22px 28px 20px}
+.pl-log .top{display: flex;justify-content: space-between;align-items: baseline;padding-bottom: 14px;border-bottom: 1px solid var(--line)}
+.pl-log h2{margin: 0;font-family: var(--display);font-weight: 700;font-size: 31px;letter-spacing: -0.01em}
+.pl-log .lines{flex: 1;display: grid}
+.pl-line{display: grid;grid-template-columns: 40px 168px 1fr;gap: 14px;align-items: center;border-bottom: 1px solid var(--line)}
+.pl-line .dir{display: grid;place-items: center;width: 40px;height: 40px;border-radius: 12px;background: color-mix(in srgb,var(--c) 15%,transparent);color: var(--c)}
+.pl-line .dir svg{width: 22px;height: 22px}
+.pl-line .dir.in svg{transform: rotate(180deg)}
+.pl-line .who{font-family: var(--mono);font-size: 18px;letter-spacing: 0.1em;text-transform: uppercase;color: var(--c)}
+.pl-line .what{font-size: 23px;line-height: 1.22;color: var(--ink)}
+.pl-meter{display: flex;align-items: center;gap: 16px;padding-top: 16px}
+.pl-meter .label{flex: none}
+.pl-meter .track{position: relative;flex: 1;height: 14px;border-radius: 7px;background: #1b1f29;overflow: hidden}
+.pl-meter .track i{position: absolute;top: 0;bottom: 0;border-radius: 7px}
+.pl-meter .a{left: 0;background: var(--amber)}
+.pl-meter .b{left: var(--from);background: var(--mint)}
+.pl-meter .state{position: relative;flex: none;width: 150px;height: 26px;font-family: var(--mono);font-size: 18px;letter-spacing: 0.08em}
+.pl-meter .state > span{position: absolute;right: 0;top: 0;white-space: nowrap}
+.pl-meter .working{color: var(--amber)}
+.pl-meter .verified{color: var(--mint)}
+</style>
+</head>
+<body>
+<div class="canvas tpl-pipeline" style="--accent:#46d7ff">
+<div class="bg"></div>
+<header class="hd">
+<div class="glyph"><i data-icon="flow"></i></div>
+<div class="hd-text">
+<h1>How one n8n workflow <em>books invoices</em></h1>
+<p class="sub">Email invoice to accounting entry in <b>4 steps</b>.</p>
+</div>
+</header>
+<div class="hd-chip"><i></i>EXAMPLE INVOICE</div>
+<main class="content">
+<div class="pl-cols" style="--n:4"><div class="pl-chip c-sky" data-spot="400,1900"><div class="num">1</div>Catch</div><div class="pl-chip c-violet" data-spot="2300,1900"><div class="num">2</div>Read</div><div class="pl-chip c-amber" data-spot="4200,1900"><div class="num">3</div>Check</div><div class="pl-chip c-mint" data-spot="6100,1900"><div class="num">4</div>Book</div></div>
+<div class="pl-cols pl-screens" style="--n:4;--note-lines:2"><div class="pl-screen c-sky">
+<div class="say" data-at="500" data-dur="800" data-ease="linear" data-type="Each new invoice email starts the workflow.">Each new invoice email starts the workflow.</div>
+<div class="key" data-a="rise" data-at="1250" data-dur="420">Inbox watch</div>
+<div class="note" data-a="fade" data-at="1400" data-dur="420">Checks for new mail.</div>
+</div><div class="pl-screen c-violet">
+<div class="say" data-at="2400" data-dur="800" data-ease="linear" data-type="Read the vendor, total and due date.">Read the vendor, total and due date.</div>
+<div class="key" data-a="rise" data-at="3150" data-dur="420">PDF text</div>
+<div class="note" data-a="fade" data-at="3300" data-dur="420">Reads the PDF, not the email.</div>
+</div><div class="pl-screen c-amber">
+<div class="say" data-at="4300" data-dur="800" data-ease="linear" data-type="Check the vendor and skip duplicate invoices.">Check the vendor and skip duplicate invoices.</div>
+<div class="key" data-a="rise" data-at="5050" data-dur="420">Dup check</div>
+<div class="note" data-a="fade" data-at="5200" data-dur="420">Repeat numbers get flagged.</div>
+</div><div class="pl-screen c-mint">
+<div class="say" data-at="6200" data-dur="800" data-ease="linear" data-type="Create the bill in your accounting software.">Create the bill in your accounting software.</div>
+<div class="key" data-a="rise" data-at="6950" data-dur="420">Bill booked</div>
+<div class="note" data-a="fade" data-at="7100" data-dur="420">Due date and total copied.</div>
+</div></div>
+<div style="--n:4"><div class="pl-rail">
+<div class="line"><i style="--full:726px" data-at="400" data-dur="5700" data-ease="linear"></i></div>
+<div class="stops pl-cols" style="--n:4"><div class="pl-stop c-sky"><i data-a="pop" data-at="400" data-dur="420" data-ease="back"><i data-icon="message"></i></i></div><div class="pl-stop c-violet"><i data-a="pop" data-at="2300" data-dur="420" data-ease="back"><i data-icon="doc"></i></i></div><div class="pl-stop c-amber"><i data-a="pop" data-at="4200" data-dur="420" data-ease="back"><i data-icon="shield"></i></i></div><div class="pl-stop c-mint"><i data-a="pop" data-at="6100" data-dur="420" data-ease="back"><i data-icon="database"></i></i></div></div>
+</div></div>
+<section class="card pl-log">
+<div class="top"><h2>One invoice, four steps</h2><div class="label">EXAMPLE · made up</div></div>
+<div class="lines"><div class="pl-line c-sky">
+<div class="dir out" data-a="pop" data-at="850" data-dur="400" data-ease="back"><i data-icon="arrow"></i></div>
+<div class="who" data-a="fade" data-at="850" data-dur="400">Catch</div>
+<div class="what" data-at="1050" data-dur="800" data-ease="linear" data-type="INV-0042 arrives from Example Supplies Ltd.">INV-0042 arrives from Example Supplies Ltd.</div>
+</div><div class="pl-line c-violet">
+<div class="dir out" data-a="pop" data-at="2750" data-dur="400" data-ease="back"><i data-icon="arrow"></i></div>
+<div class="who" data-a="fade" data-at="2750" data-dur="400">Read</div>
+<div class="what" data-at="2950" data-dur="800" data-ease="linear" data-type="Total 480.00 USD, due 15 Dec 2026.">Total 480.00 USD, due 15 Dec 2026.</div>
+</div><div class="pl-line c-amber">
+<div class="dir out" data-a="pop" data-at="4650" data-dur="400" data-ease="back"><i data-icon="arrow"></i></div>
+<div class="who" data-a="fade" data-at="4650" data-dur="400">Check</div>
+<div class="what" data-at="4850" data-dur="800" data-ease="linear" data-type="Number is new. No duplicate found.">Number is new. No duplicate found.</div>
+</div><div class="pl-line c-mint">
+<div class="dir out" data-a="pop" data-at="6550" data-dur="400" data-ease="back"><i data-icon="arrow"></i></div>
+<div class="who" data-a="fade" data-at="6550" data-dur="400">Book</div>
+<div class="what" data-at="6750" data-dur="800" data-ease="linear" data-type="Bill saved in accounting, due 15 Dec 2026.">Bill saved in accounting, due 15 Dec 2026.</div>
+</div></div>
+<div class="pl-meter">
+<div class="label">One invoice</div>
+<div class="track">
+<i class="a" style="--w:60%" data-a="bar" data-at="4850" data-dur="900"></i>
+<i class="b" style="--from:0%;--w:100%" data-a="bar" data-at="6750" data-dur="700"></i>
+</div>
+<div class="state">
+<span data-a="fadeout" data-at="6750" data-dur="300"><span class="working" data-a="fade" data-at="4850" data-dur="400">WORKING</span></span>
+<span class="verified" data-a="fade" data-at="7050" data-dur="400">BOOKED</span>
+</div>
+</div>
+</section>
+</main>
+<footer class="ft">
+<div class="follow"><span>Follow</span><span class="initials">MT</span><span>Md Taufique Alam for weekly AI automation</span></div>
+<div class="site">virginai.agency</div>
+</footer>
+</div>
+<script>
+/* ===== ICONS: keep only the ones you use ===== */
+const ICONS = {
+message: '<path d="M4 5h16v11H9.5L4 20z"/>',
+doc: '<path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h6M9 17h6"/>',
+shield: '<path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+database: '<ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/>',
+arrow: '<path d="M4 12h15M13 6l6 6-6 6"/>',
+flow: '<rect x="3" y="4" width="7" height="6" rx="1.8"/><rect x="14" y="14" width="7" height="6" rx="1.8"/><path d="M10 7h4.5a2 2 0 0 1 2 2v5"/>'
+};
+document.querySelectorAll('[data-icon]').forEach((el) => {
+const t = document.createElement('template');
+t.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (ICONS[el.dataset.icon] || '') + '</svg>';
+el.replaceWith(t.content.firstChild);
+});
+/* ===== RUNTIME: copy unchanged ===== */
+(function () {
+const ease = {
+linear: (x) => x,
+out: (x) => 1 - Math.pow(1 - x, 3),
+inout: (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2),
+back: (x) => {
+const c1 = 1.70158;
+const c3 = c1 + 1;
+return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+},
+};
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const root = document.documentElement;
+const DURATION = Number(root.dataset.duration || 8000);
+const OUTRO = Number(root.dataset.outro || 450);
+function format(value, fmt) {
+if (fmt === 'dec1') return value.toFixed(1);
+if (fmt === 'dec2') return value.toFixed(2);
+return Math.round(value).toLocaleString('en-US');
+}
+const items = [...document.querySelectorAll('[data-at]')].map((el) => {
+const item = {
+el,
+at: Number(el.dataset.at),
+dur: Number(el.dataset.dur || 600),
+ease: ease[el.dataset.ease || 'out'] || ease.out,
+};
+if (el.dataset.countTo !== undefined) {
+item.count = {
+from: Number(el.dataset.countFrom || 0),
+to: Number(el.dataset.countTo),
+fmt: el.dataset.fmt || 'int',
+};
+}
+if (el.dataset.type !== undefined) {
+const text = el.dataset.type;
+const shown = document.createElement('span');
+const hidden = document.createElement('span');
+hidden.style.opacity = '0';
+el.textContent = '';
+el.append(shown, hidden);
+item.type = { text, shown, hidden };
+}
+return item;
+});
+const spots = [...document.querySelectorAll('[data-spot]')].map((el) => {
+const [at, dur] = el.dataset.spot.split(',').map(Number);
+return { el, at, dur: dur || 900 };
+});
+window.renderAt = function renderAt(ms) {
+const t = ((ms % DURATION) + DURATION) % DURATION;
+const k = t > DURATION - OUTRO ? 1 - ease.inout((t - (DURATION - OUTRO)) / OUTRO) : 1;
+for (const item of items) {
+const raw = clamp((t - item.at) / item.dur);
+const p = item.ease(raw) * k;
+item.el.style.setProperty('--p', p.toFixed(4));
+if (item.count) {
+const c = item.count;
+item.el.textContent = format(c.from + (c.to - c.from) * clamp(p), c.fmt);
+}
+if (item.type) {
+const n = Math.round(item.type.text.length * raw * k);
+item.type.shown.textContent = item.type.text.slice(0, n);
+item.type.hidden.textContent = item.type.text.slice(n);
+}
+}
+for (const spot of spots) {
+const x = (t - spot.at) / spot.dur;
+const s = x <= 0 || x >= 1 ? 0 : Math.pow(Math.sin(Math.PI * x), 0.6) * k;
+spot.el.style.setProperty('--s', s.toFixed(4));
+}
+};
+window.__duration = DURATION;
+window.__holdTime = DURATION - OUTRO - 60;
+if (!root.dataset.capture) {
+const canvas = document.querySelector('.canvas');
+const fit = () => {
+canvas.style.zoom = Math.min(window.innerWidth / 1080, window.innerHeight / 1350, 1);
+};
+fit();
+window.addEventListener('resize', fit);
+const start = performance.now();
+const tick = (now) => {
+window.renderAt(now - start);
+requestAnimationFrame(tick);
+};
+requestAnimationFrame(tick);
+} else {
+window.renderAt(0);
+}
+})();
+</script>
+</body>
+</html>

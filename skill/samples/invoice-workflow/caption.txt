@@ -1,0 +1,50 @@
+One n8n workflow books emailed invoices for you.
+
+4 steps get it from inbox to accounting.
+
+Many invoices arrive as email attachments.
+
+Retyping each one is slow and easy to get wrong.
+
+n8n can watch the inbox and do the rest.
+
+Here's each step, using one made-up invoice:
+
+Step 1: Catch.
+↳ A new email with a PDF attached starts the run.
+↳ A PDF is a document file that keeps its layout.
+
+Step 2: Read.
+↳ The PDF is read for vendor, total and due date.
+↳ Example total: 480.00 USD, due 15 Dec 2026.
+
+Step 3: Check.
+↳ The invoice number is compared with past bills.
+↳ A repeat number is flagged, not booked.
+
+Step 4: Book.
+↳ The bill is created in your accounting software.
+↳ Example bill: due 15 Dec 2026, total 480.00 USD.
+
+The tool behind it:
+
+[n8n] Workflow automation
+↳ You draw the steps. It runs them in order.
+→ https://n8n.io
+
+Two catches before you rely on it:
+
+☒ Scanned PDFs need OCR, or fields come out blank.
+↳ OCR reads text out of an image of a page.
+☒ A repeat check misses the same number from two suppliers.
+↳ Compare the vendor name as well.
+
+Start with one supplier, then add the rest.
+
+The invoice in this post is a made-up EXAMPLE. No figures here are statistics.
+
+Repost ♻️ to help a bookkeeper who still retypes invoices by hand.
+
+P.S. Which step would you automate first?
+
+Follow Md Taufique Alam for weekly AI automation.

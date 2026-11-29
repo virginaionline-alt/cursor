@@ -50,10 +50,10 @@ Posts like this live on specific numbers: star counts, prices, sizes, dates. A w
 - Use facts the user gave you, or facts you can check right now on the official page (the repo, the vendor's docs or pricing page). Prefer the official page over a blog.
 - Put the date you checked next to anything that changes (star counts, prices): "GitHub stars · 28 Nov 2026".
 - If you cannot check a number, do not guess. Either leave it out, ask the user for it, or use an illustrative figure and label the graphic "EXAMPLE".
-- If you cannot browse at all, use the user's facts exactly as given, do not add numbers of your own, and list them under "Check before posting" as supplied by the user and not checked by you.
+- If you cannot browse, or the user asks you not to, use the user's facts exactly as given, do not add numbers of your own, and list them under "Check before posting" as supplied by the user and not checked by you.
 - Say "open source" only when you have seen that the license is one. Some popular projects call themselves fair-code or add their own conditions. When unsure, write "GitHub repos" or "free to self-host".
 - Do not recommend a repo that is archived. If you cannot check, tell the user to.
-- "No statistics" from the user means do not invent any. The post still has honest numbers of its own: how many steps, how many mistakes, how long something takes.
+- "No statistics" from the user means do not invent any. The post still has honest numbers of its own: how many steps, how many mistakes, how long something takes. Amounts and dates in a made-up example are fine too, as long as the graphic and the caption both call it an example.
 - You may simplify the user's wording so it fits the graphic. Never change what a fact says.
 
 ### 2. Pick the template
@@ -137,7 +137,7 @@ High volume? → Self-host.
 ```
 
 - `Step N:` + an instruction, then `↳` detail lines (1–4), each a complete short sentence.
-- `[Name] ★ count stars`, then `↳` what it does in plain words, then `→` its link. Every tool or repo you name gets its link.
+- `[Name] ★ count stars`, then `↳` what it does in plain words, then `→` its link. Every tool or repo you name gets its link. The star count is for GitHub repos only: for any other tool write just `[Name]` and link its official site.
 - A category header in CAPITALS on its own line.
 - `☒` for a catch or warning, `☑` for something that works or that you do.
 - `-` lists for raw data.
@@ -148,12 +148,12 @@ High volume? → Self-host.
 - One sentence per line, 4 to 10 words. Outside blocks, every sentence gets a blank line before the next. Never stack plain sentences directly under each other.
 - `↳` lines are short too: 10 words or fewer.
 - First person, present tense, plain words. Write "I" and "you".
-- A number every two or three lines: counts, prices, sizes, dates. Write numbers as digits ("6 repos", not "six repos").
+- A number every two or three lines: counts, prices, sizes, dates. Counts of things in the post are digits ("6 repos", "4 steps"). Small words in ordinary phrases can stay words ("one command", "two catches").
 - Explain a term the moment you use it, in a `↳` line.
 - No hype words (game-changing, insane, unlock, supercharge), no exclamation marks, no semicolons, no dashes used as pauses.
 - No emoji except ♻️ in the repost line. `★ ☑ ☒ ↳ →` are punctuation here, not decoration.
 - No hashtags, unless a paid partnership has to be disclosed.
-- Length: 150 to 300 words.
+- Length: about 150 to 300 words.
 - Credit people and sources by name when you use their work.
 
 **A complete example** (the graphic was a 4-step pipeline)
@@ -223,7 +223,7 @@ Write a new caption each time. The example shows the shape; do not reuse its sen
 - No line of the graphic is over its budget.
 - The HTML is complete: full base CSS, the template CSS, the body, the icons used, the full runtime.
 - Things appear in reading order, top to bottom.
-- In the caption, no two plain sentences sit directly under each other, and numbers are digits.
+- In the caption, no two plain sentences sit directly under each other, and counts are digits.
 - Nothing is copied from another creator's post. Same format is fine; their sentences, lists and artwork are not.
 
 ### 7. Deliver
@@ -232,10 +232,10 @@ Give the user, in this order:
 
 1. The HTML file. Where the chat can show a live preview (an artifact or canvas), use it. Otherwise give the file or one code block named `post.html`.
 2. The caption in a plain code block, so the symbols and line breaks copy cleanly.
-3. "Check before posting": each number with where it came from and the date, and anything you could not verify.
-4. One line on getting a GIF or video: open the HTML on a phone or laptop and screen-record one loop; or, on a computer with Node, Playwright and ffmpeg, save the capture.js script from Part 3 of this file and run `node capture.js post.html` to get `post.gif`, `post.mp4` and `poster.png`.
+3. "Check before posting": each number with where it came from and the date, and anything you could not verify. Always include it, even when it is one line.
+4. One line on getting a GIF or video. You can say it without reading the script: "Open the HTML and screen-record one loop. Or, on a computer with Node, Playwright and ffmpeg, use the capture.js script from Part 3 of this file: `node capture.js post.html` gives `post.gif`, `post.mp4` and `poster.png`."
 
-Keep the reply short around these. The user wants the post, not a description of it.
+Keep the reply short around these. The user wants the post, not a description of it. If the user asks for a different delivery (files only, no preview, caption first), do it their way.
 
 ---
 
@@ -256,13 +256,15 @@ timings.
 
 Copy this file as the starting point of every post. Replace the UPPERCASE
 placeholders. The BASE css and the RUNTIME script must be copied exactly and
-completely: the animation stops working if any part is shortened.
+completely: the animation stops working if any part is shortened. Line
+breaks inside them do not matter.
 
 - `DURATION_MS`: loop length. Use the value given with the template.
 - `tpl-TEMPLATE`: the template name, for example `tpl-list`.
 - `--accent`: the brand highlight colour.
 - Title: wrap ONE phrase in `<em>`; it is shown in the accent colour and never breaks across lines, so keep it under 18 characters.
-- A title of 30 characters or fewer fits on one line: then add `--content-top:204px` to the canvas style so the body moves up. A longer title wraps to two lines: leave the default. Never let it reach three.
+- A title of 30 characters or fewer fits on one line: then add `--content-top:204px` to the inline style of the `.canvas` div (next to `--accent`) so the body moves up. A longer title wraps to two lines: leave the default. Never let it reach three.
+- Optional tag (`hd-chip`): it places itself at the right of the subtitle line. When you use it, keep the subtitle under 45 characters so the two do not meet.
 - Footer photo: use `<img src="PHOTO_URL" alt="">` in place of the initials span when a photo URL or data URI is available.
 
 ```html
@@ -290,7 +292,7 @@ h1{margin: 0;font-family: var(--display);font-weight: 760;font-size: var(--title
 h1 em{font-style: normal;color: var(--accent);white-space: nowrap}
 .sub{margin: 13px 0 0;font-size: 27px;line-height: 1.25;color: var(--ink-2)}
 .sub b{color: var(--ink);font-weight: 600}
-.hd-chip{position: absolute;right: 56px;top: var(--chip-top,196px);display: flex;align-items: center;gap: 10px;height: 42px;padding: 0 18px;border-radius: 999px;border: 1px solid var(--line-2);background: rgba(13,15,21,0.9);font-family: var(--mono);font-size: 17px;letter-spacing: 0.14em;color: var(--ink)}
+.hd-chip{position: absolute;right: 56px;top: var(--chip-top,calc(var(--content-top,262px) - 66px));display: flex;align-items: center;gap: 10px;height: 42px;padding: 0 18px;border-radius: 999px;border: 1px solid var(--line-2);background: rgba(13,15,21,0.9);font-family: var(--mono);font-size: 17px;letter-spacing: 0.14em;color: var(--ink)}
 .hd-chip i{width: 9px;height: 9px;border-radius: 50%;background: var(--mint);box-shadow: 0 0 12px var(--mint)}
 .content{position: absolute;left: 56px;right: 56px;top: var(--content-top,262px);bottom: 172px}
 .ft{position: absolute;left: 0;right: 0;bottom: 22px;display: flex;flex-direction: column;align-items: center;gap: 12px}
@@ -333,7 +335,7 @@ h1 em{font-style: normal;color: var(--accent);white-space: nowrap}
 <p class="sub">One line that says what the reader gets.</p>
 </div>
 </header>
-<!-- optional tag, top right: <div class="hd-chip"><i></i>EXAMPLE CALL</div> -->
+<!-- optional tag, shown top right on the subtitle line: <div class="hd-chip"><i></i>EXAMPLE CALL</div> -->
 <main class="content">
 <!-- TEMPLATE BODY goes here -->
 </main>
@@ -452,7 +454,7 @@ window.renderAt(0);
 ## 2. Icons
 
 Use an icon by name: `<i data-icon="mic"></i>`. The page script swaps it for
-the drawing. Available names: check, x, arrow, mic, timer, zap, bot, user, headset, layers, search, lock, doc, action, book, message, shield, target, wave, route, gauge, database, list, moon, heart, flask, bars, tag, send, progress, done, star, code, laptop, flow, speaker, ear, spark.
+the drawing. Available names: check, x, arrow, mic, timer, zap, bot, user, headset, layers, search, lock, doc, action, book, message, shield, target, wave, route, gauge, database, list, moon, heart, flask, bars, tag, send, progress, done, star, code, laptop, flow, speaker, ear, mail, calendar, coin, chart, link, globe, spark.
 
 The lines below are entries for the `ICONS` object that is already in the
 shell. Copy the lines for the icons you use over `ICON_ENTRIES`. The
@@ -496,6 +498,12 @@ laptop: '<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19.5h20"/>
 flow: '<rect x="3" y="4" width="7" height="6" rx="1.8"/><rect x="14" y="14" width="7" height="6" rx="1.8"/><path d="M10 7h4.5a2 2 0 0 1 2 2v5"/>',
 speaker: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11"/>',
 ear: '<path d="M7 9.5a5.5 5.5 0 0 1 11 0c0 3-2.5 3.6-2.5 6.3a3.2 3.2 0 0 1-6 1.6"/><path d="M10.2 10.5a2.3 2.3 0 0 1 4.6-.5c0 1.2-1 1.8-1.6 2.6"/>',
+mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/>',
+calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+coin: '<circle cx="12" cy="12" r="9"/><path d="M12 6.5v11M15 9.3c-.6-.9-1.7-1.4-3-1.4-1.7 0-2.9.8-2.9 2.1 0 2.9 5.9 1.3 5.9 4.2 0 1.3-1.3 2.1-3 2.1-1.4 0-2.5-.5-3.1-1.5"/>',
+chart: '<path d="M4 4v16h16"/><path d="M7.5 15l3.5-4 3 2.5L19 8"/>',
+link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>',
 spark: '<path d="M12 2.5l2.3 6.6 6.7 2.4-6.7 2.4L12 20.5l-2.3-6.6L3 11.5l6.7-2.4z"/><path d="M19 17.5v4M17 19.5h4"/>',
 ```
 
@@ -622,7 +630,7 @@ Example body (title of this example: "7 GitHub repos to build AI agents"):
 
 **Loop length:** `data-duration="10800"`
 
-- Row i starts at 400 + i × 1900 ms. Inside a row: left side rises at +0, the weak line fades in at +300, the strike draws at +800, the tick pops at +1050, the better line types from +1100.
+- Row i (counting from 0) starts at 400 + i × 1900 ms. Inside a row: left side rises at +0, the weak line fades in at +300, the strike draws at +800, the tick pops at +1050, the better line types from +1100.
 - The rail on the left starts at 400 ms and fills over rows × 1900 ms.
 - Typing time for the better line: 650 ms for a short line, up to 900 ms for a long one.
 - The example shows 2 rows; write 4.
@@ -701,7 +709,7 @@ Example body (title of this example: "Stop writing vague prompts in Claude Code"
 
 **Loop length:** `data-duration="10500"`
 
-- Row i starts at 500 + i × 1500 ms. The winning cell gets class "win" and style="--win:1"; its border lights at +850 and the BETTER FIT tag pops at +950. The other cell keeps --win:0 and an empty "meh" div.
+- Row i (counting from 0) starts at 500 + i × 1500 ms. The winning cell gets class "win" and style="--win:1"; its border lights at +850 and the BETTER FIT tag pops at +950. The other cell keeps --win:0 and an empty "meh" div.
 - After the rows: the choose row rises 200 ms after the last row slot ends, its chips pop one by one, and the verdict highlights wipe in 1500 ms later.
 - The example shows 2 rows; write 3.
 - Be fair: each side should win at least one check, or say why it cannot.
@@ -790,7 +798,7 @@ Example body (title of this example: "n8n: cloud or self-hosted?"):
 
 **Loop length:** `data-duration="10800"`
 
-- Card i starts at 300 + i × 3300 ms: the command types at +0, its chip pops at +700, bullets rise from +800 (330 ms apart), the "use it when" box follows, panel items appear from +1000.
+- Card i (0 or 1) starts at 300 + i × 3300 ms: the command types at +0, its chip pops at +700, bullets rise from +800 (330 ms apart), the "use it when" box follows, panel items appear from +1000.
 - The two closing cards rise after both big cards (first at 300 + 2 × 3300 + 200).
 - A panel is either a numbered list ("du-doc" lines) or a 3-step flow ("du-node" with "du-link" between). The example shows one of each.
 - A command starting with "$ " or "label: " gets its prefix in <b> and the rest typed.
@@ -874,8 +882,8 @@ Example body (title of this example: "Run AI on your laptop for free"):
 
 **Loop length:** `data-duration="10800"`
 
-- Step i starts at 400 + i × 1900 ms: its chip pulses, the mono line types at +100, the key word rises at +850, the stop on the rail pops at +0, and log line i appears at +450.
-- The rail fill runs from 400 ms for 3 × 1900 ms.
+- Step i (counting from 0) starts at 400 + i × 1900 ms: its chip pulses, the mono line types at +100, the key word rises at +850, the stop on the rail pops at +0, and log line i appears at +450.
+- The rail fill runs from 400 ms for 3 × 1900 ms. Keep --full:726px on it: that is the rail length for 4 steps.
 - The meter fills part-way during step 3 and completes at step 4.
 - Budgets: step name ≤ 11 characters, mono line ≤ 52, key ≤ 11, note ≤ 30, log line ≤ 52.
 
@@ -988,8 +996,8 @@ Example body (title of this example: "Build a voice agent from open-source repos
 
 - The 3 breakdown bars form a waterfall: for each bar, --x is the sum of the earlier values as a percent of the total, and --w is its own share.
 - Gauge: keep the arc path as it is. Set --v to value ÷ max. Keep the TARGET tick at the top by choosing max = 2 × target.
-- Timing: hero number 300 ms, gauge 500 ms, breakdown row i at 2300 + i × 780 ms, the two review numbers after the rows, then the rule highlights.
-- If the numbers are illustrative, say so in the chip (for example "EXAMPLE CALL").
+- Timing: hero number 300 ms, gauge 500 ms, breakdown row i (counting from 0) at 2300 + i × 780 ms, the two review numbers at 4890 and 5210 ms, the rule highlights at 5990 and 6470 ms.
+- If the numbers are illustrative or from one personal setup, say so in the tag: EXAMPLE, or EXAMPLE plus one noun ("EXAMPLE CALL").
 - Budgets: hero note ≤ 32 characters, row name ≤ 10, row text ≤ 26, rule ≤ 28 with 1 or 2 highlighted words.
 
 CSS (paste into the shell's style block):
