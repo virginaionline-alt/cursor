@@ -98,8 +98,13 @@ The fastest way to start a post is to copy the sample that uses the template.
 }
 ```
 
-The builder lays this out as: hook, short lines, steps with `└` sub-lines,
+The builder lays this out as: hook, short lines, steps with `↳` sub-lines,
 closing lines, the repost ask, the P.S. and your sign-off.
+
+For full control, use `body` in place of `lines`, `sections` and `outro`: a
+list where every entry is one paragraph, and `\n` keeps lines directly under
+each other. The newer posts use this (see `posts/voice-stack.json`). The
+caption rules themselves are in `skill/animated-infographic-post/SKILL.md`.
 
 ## Before you post
 
@@ -112,6 +117,26 @@ closing lines, the repost ask, the P.S. and your sign-off.
   checked against the official pages on 28 November 2026. Star counts and
   pricing change, so re-check them if you post later, and update the date shown
   in the graphic.
+
+## Use it in any AI chat (the skill)
+
+`skill/` holds the same system written as instructions an AI can follow:
+
+| File | Use |
+| --- | --- |
+| `skill/animated-infographic-post-portable.md` | One file for any AI chat. Upload or paste it, then write "Follow this skill. Topic: ...". |
+| `skill/animated-infographic-post/` | The same skill as a folder for Claude (`SKILL.md`, the kit, and an export script). |
+| `skill/animated-infographic-post.skill` | The folder packaged for installing in Claude. |
+
+The chat gives you a single HTML file and the caption. To turn that HTML into
+a GIF, MP4 and PNG:
+
+```bash
+node skill/animated-infographic-post/scripts/capture.js post.html
+```
+
+The kit inside the skill is generated from the real templates. After changing
+a template or the styling, run `node src/export-skill.js` to refresh it.
 
 ## How it works
 
