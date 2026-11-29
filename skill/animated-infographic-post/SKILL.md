@@ -12,7 +12,7 @@ You make two things for one topic:
 
 The graphic is the summary. The caption is the full how-to, with the details and links the graphic has no room for. They must agree on every number.
 
-The building blocks (page shell, icons, six templates) are in `references/kit.md`. Read it before you write any HTML.
+The building blocks are in `references/kit.md`: the page shell, the icon list, the animation attributes, and six templates. Before writing HTML, read its sections 1 to 3 and the one template you pick. You do not need the other five.
 
 ## Brand
 
@@ -20,13 +20,14 @@ Use these unless the user gives others.
 
 | Setting | Value |
 | --- | --- |
-| Name in the Follow badge | Md Taufique Alam |
-| Badge line | Follow · Md Taufique Alam for weekly AI automation |
+| Follow badge | "Follow", then the photo or initials, then "Md Taufique Alam for weekly AI automation" (the kit's shell has the exact markup) |
 | Initials (when no photo) | MT |
 | Site line | virginai.agency |
 | Accent colour | #46d7ff |
 | Caption sign-off | Follow Md Taufique Alam for weekly AI automation. |
 | Topics he covers | AI agents, voice AI, n8n and workflow automation, Claude Code, practical AI tools |
+
+These are the owner's defaults. Someone using the skill for another brand will say so; then swap all of them.
 
 ## How to work
 
@@ -39,8 +40,11 @@ Posts like this live on specific numbers: star counts, prices, sizes, dates. A w
 - Use facts the user gave you, or facts you can check right now on the official page (the repo, the vendor's docs or pricing page). Prefer the official page over a blog.
 - Put the date you checked next to anything that changes (star counts, prices): "GitHub stars · 28 Nov 2026".
 - If you cannot check a number, do not guess. Either leave it out, ask the user for it, or use an illustrative figure and label the graphic "EXAMPLE".
-- Say "open source" only when the license is one. Some popular projects call themselves fair-code or add their own conditions; write "GitHub repos" or "free to self-host" there.
-- Do not recommend a repo that is archived. Check.
+- If you cannot browse at all, use the user's facts exactly as given, do not add numbers of your own, and list them under "Check before posting" as supplied by the user and not checked by you.
+- Say "open source" only when you have seen that the license is one. Some popular projects call themselves fair-code or add their own conditions. When unsure, write "GitHub repos" or "free to self-host".
+- Do not recommend a repo that is archived. If you cannot check, tell the user to.
+- "No statistics" from the user means do not invent any. The post still has honest numbers of its own: how many steps, how many mistakes, how long something takes.
+- You may simplify the user's wording so it fits the graphic. Never change what a fact says.
 
 ### 2. Pick the template
 
@@ -57,7 +61,7 @@ If the topic fits none of them, reshape the angle until it fits one (a "top 10" 
 
 ### 3. Write the words for the graphic
 
-- **Title**: 4–8 words. One phrase is the accent phrase (shown in colour): the thing the reader wants, not a filler word.
+- **Title**: 4–8 words, two lines at most. One phrase is the accent phrase (shown in colour): the thing the reader wants, not a filler word. A title of 30 characters or fewer fits on one line; longer ones wrap to two (the kit says what to change for a one-line title).
 - **Subtitle**: one line, under 60 characters, saying what the reader gets.
 - Stay inside the character budgets listed with each template. The canvas is fixed, so a long line wraps and pushes content out of its card. Cut words rather than shrink type.
 - Plain words. If a term needs explaining, the explanation goes in the caption.
@@ -70,8 +74,8 @@ Follow `references/kit.md`:
 1. Copy the page shell completely. The base CSS and the runtime script are copied as they are, in full. Never shorten them with a comment like "rest unchanged": the file must run on its own.
 2. Paste the chosen template's CSS under the base CSS.
 3. Write the body by following that template's example, element for element, with your own words and numbers.
-4. Set the start time (`data-at`) of every animated element using the template's timing rule, so things appear in reading order.
-5. Copy only the icons you use into `ICONS`.
+4. Set the start time (`data-at`) of every animated element using the template's timing rule, so things appear in reading order. Keep the template's loop length: it already leaves a few seconds of the finished frame at the end.
+5. Copy only the icons you use into `ICONS`. For the header icon, pick the one closest to the topic.
 
 Output one file. No external scripts. The only outside request is the font link, and the page still works without it.
 
@@ -81,18 +85,18 @@ This is as important as the graphic. People read the first line in the feed and 
 
 **Order, top to bottom**
 
-1. **Hook** (line 1): one flat sentence, 10 words or fewer, ending in a full stop. No emoji, no hashtag, no question. Pick the type that fits:
+1. **Hook** (line 1): one flat sentence, 10 words or fewer, ending in a full stop. No emoji, no hashtag, no question. It can differ from the graphic's title. Pick the type that fits:
    - what the reader is doing wrong, said to them directly: "You're blaming Claude Code for a vague prompt."
    - the biggest number and who it is for: "7 GitHub repos to build AI agents."
    - a flat claim with a twist coming: "Self-hosted n8n is free."
    - how I do something: "How I run client reports with one n8n workflow."
 2. **Payoff** (line 2): what they get, with a number in it. "671k stars between them." / "4 habits fix most of it."
-3. **Two to four short lines of why**, each its own paragraph.
+3. **Two to four short lines of why.** Each sentence is its own paragraph, with a blank line above and below.
 4. **A bridge line ending in a colon** that hands over to the body: "Here's the repo for each one:" / "Here's each habit, with the fix:"
 5. **The body**, built from the blocks below.
-6. **Catches**: one or two honest limits or risks, introduced by a bridge line: "Two catches before you pick:".
+6. **Catches**: one or two honest limits or risks, introduced by a bridge line: "Two catches before you pick:". Take them from the facts you have: a cost, a condition, a limit, who it is not for. A plain true limit beats an invented specific one.
 7. **A "So…" line**: the conclusion in one sentence. "So read the license before you build a business on it."
-8. **Source or links**: where the numbers came from and the date, and any link not already given.
+8. **Source or links**: where the numbers came from and the date, and any link not already given. When the post is the author's own experience, one line saying so replaces this.
 9. **Repost line**: `Repost ♻️ to help someone <a specific person with this exact problem>.`
 10. **P.S.**: one easy question that takes a few words to answer, usually "Which … are you … first?"
 11. **Sign-off**: the caption sign-off from the brand table.
@@ -131,9 +135,10 @@ High volume? → Self-host.
 
 **Voice**
 
-- One sentence per line. 4 to 10 words. A blank line between sentences outside blocks.
+- One sentence per line, 4 to 10 words. Outside blocks, every sentence gets a blank line before the next. Never stack plain sentences directly under each other.
+- `↳` lines are short too: 10 words or fewer.
 - First person, present tense, plain words. Write "I" and "you".
-- A number every two or three lines: counts, prices, sizes, dates.
+- A number every two or three lines: counts, prices, sizes, dates. Write numbers as digits ("6 repos", not "six repos").
 - Explain a term the moment you use it, in a `↳` line.
 - No hype words (game-changing, insane, unlock, supercharge), no exclamation marks, no semicolons, no dashes used as pauses.
 - No emoji except ♻️ in the repost line. `★ ☑ ☒ ↳ →` are punctuation here, not decoration.
@@ -144,7 +149,7 @@ High volume? → Self-host.
 **A complete example** (the graphic was a 4-step pipeline)
 
 ```
-You don't need a paid API to build a voice agent.
+You can build a voice agent without a paid API.
 
 5 open-source repos handle the whole call.
 
@@ -207,7 +212,8 @@ Write a new caption each time. The example shows the shape; do not reuse its sen
 - Every tool named in the caption has a link.
 - No line of the graphic is over its budget.
 - The HTML is complete: full base CSS, the template CSS, the body, the icons used, the full runtime.
-- All reveals finish by about 65% of the loop, in reading order.
+- Things appear in reading order, top to bottom.
+- In the caption, no two plain sentences sit directly under each other, and numbers are digits.
 - Nothing is copied from another creator's post. Same format is fine; their sentences, lists and artwork are not.
 
 ### 7. Deliver
@@ -217,6 +223,6 @@ Give the user, in this order:
 1. The HTML file. Where the chat can show a live preview (an artifact or canvas), use it. Otherwise give the file or one code block named `post.html`.
 2. The caption in a plain code block, so the symbols and line breaks copy cleanly.
 3. "Check before posting": each number with where it came from and the date, and anything you could not verify.
-4. One line on getting a GIF or video: open the HTML on a phone or laptop and screen-record one loop; or, with Node, Playwright and ffmpeg installed, run `node scripts/capture.js post.html` to get `post.gif`, `post.mp4` and `poster.png`.
+4. One line on getting a GIF or video: open the HTML on a phone or laptop and screen-record one loop; or, on a computer with Node, Playwright and ffmpeg, save the skill's `scripts/capture.js` and run `node capture.js post.html` to get `post.gif`, `post.mp4` and `poster.png`.
 
 Keep the reply short around these. The user wants the post, not a description of it.

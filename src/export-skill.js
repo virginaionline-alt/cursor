@@ -78,6 +78,7 @@ const TEMPLATES = [
       'Bar width: --w is the item value as a percent of the largest value.',
       'The example shows 3 rows; write all of yours the same way. More than 7 rows will not fit.',
       'The total at the bottom counts over the whole reveal (data-dur = rows × 520 + 500).',
+      'A value with a decimal (27.1) needs data-fmt="dec1" on its number; whole values (114) take no data-fmt. The total follows the same rule.',
       'Monogram tile: 2 letters of the name. Do not draw real logos.',
       'Budgets: name ≤ 16 characters, tag ≤ 8, text ≤ 46.',
     ],
@@ -91,7 +92,8 @@ const TEMPLATES = [
     use: 'Exactly 4 rules or habits, each with a weak version struck out and a better version typed in.',
     notes: [
       'Row i starts at 400 + i × 1900 ms. Inside a row: left side rises at +0, the weak line fades in at +300, the strike draws at +800, the tick pops at +1050, the better line types from +1100.',
-      'The rail on the left fills over rows × 1900 ms.',
+      'The rail on the left starts at 400 ms and fills over rows × 1900 ms.',
+      'Typing time for the better line: 650 ms for a short line, up to 900 ms for a long one.',
       'The example shows 2 rows; write 4.',
       'Budgets: name ≤ 12 characters, text ≤ 55, weak line ≤ 50, better line ≤ 85.',
     ],
@@ -232,7 +234,7 @@ completely: the animation stops working if any part is shortened.
 - \`tpl-TEMPLATE\`: the template name, for example \`tpl-list\`.
 - \`--accent\`: the brand highlight colour.
 - Title: wrap ONE phrase in \`<em>\`; it is shown in the accent colour and never breaks across lines, so keep it under 18 characters.
-- When the title fits on one line, add \`--content-top:204px\` to the canvas style so the body moves up.
+- A title of 30 characters or fewer fits on one line: then add \`--content-top:204px\` to the canvas style so the body moves up. A longer title wraps to two lines: leave the default. Never let it reach three.
 - Footer photo: use \`<img src="PHOTO_URL" alt="">\` in place of the initials span when a photo URL or data URI is available.
 
 \`\`\`html
@@ -242,7 +244,11 @@ ${shell}
 ## 2. Icons
 
 Use an icon by name: \`<i data-icon="mic"></i>\`. The page script swaps it for
-the drawing. Copy the entries you use into \`ICONS\` (replace \`ICON_ENTRIES\`).
+the drawing. Available names: ${Object.keys(icons).join(', ')}.
+
+The lines below are entries for the \`ICONS\` object that is already in the
+shell. Copy the lines for the icons you use over \`ICON_ENTRIES\`. The
+\`const ICONS = {\` and the closing \`};\` are in the shell already.
 
 \`\`\`js
 ${iconList}
@@ -266,10 +272,10 @@ the loop exportable frame by frame.
 | \`class="mark" data-at="5200" data-dur="520"\` | A highlight that wipes in behind the words. |
 | \`data-spot="400,1020"\` | A border glow that pulses once: start, length. |
 
-Rules of thumb: reveal things in reading order, top to bottom; finish all
-reveals by about 65% of the loop so the finished frame holds for 3 seconds;
-elements without \`data-at\` are always visible, which is right for card
-frames, labels and headings.
+Rules of thumb: reveal things in reading order, top to bottom. Use each
+template's loop length as given: it already leaves a few seconds of the
+finished frame before the loop restarts. Elements without \`data-at\` are
+always visible, which is right for card frames, labels and headings.
 
 Colours for rows and tiles: add class \`c-sky\`, \`c-mint\`, \`c-violet\`,
 \`c-amber\`, \`c-rose\` or \`c-lime\`.
@@ -309,20 +315,54 @@ function main() {
 
   const skillFile = path.join(SKILL_DIR, 'SKILL.md');
   if (fs.existsSync(skillFile)) {
-    const skill = fs.readFileSync(skillFile, 'utf8').replace(/^---[\s\S]*?---\s*/, '');
-    const portable = `<!--
-HOW TO USE THIS FILE IN ANY AI CHAT
-1. Upload this file (or paste all of it) into the chat.
-2. Then write: "Follow this skill. Topic: <your topic>."
-   Add any facts, numbers or links you want used.
-The file has two parts: the instructions, then the kit they refer to.
--->
-
-${skill.replace(/`references\/kit\.md`/g, 'the Kit (second half of this file)').trim()}
-
----
-
-${kit}`;
+    // In the single-file version the kit and the script live further down
+    // the same file, so point the instructions there.
+    const skill = fs
+      .readFileSync(skillFile, 'utf8')
+      .replace(/^---[\s\S]*?---\s*/, '')
+      .split('`references/kit.md`')
+      .join('the Kit (Part 2 of this file)')
+      .split("the skill's `scripts/capture.js`")
+      .join('the capture.js script from Part 3 of this file')
+      .trim();
+    const captureScript = fs.readFileSync(path.join(SKILL_DIR, 'scripts', 'capture.js'), 'utf8').trim();
+    const fence = '```';
+    const portable = [
+      '<!--',
+      'HOW TO USE THIS FILE IN ANY AI CHAT',
+      '1. Upload this file (or paste all of it) into the chat.',
+      '2. Then write: "Follow this skill. Topic: <your topic>."',
+      '   Add any facts, numbers or links you want used.',
+      '',
+      'This file has three parts:',
+      '  PART 1  Instructions (read all of it)',
+      '  PART 2  The Kit: page shell, icons, animation attributes, six templates',
+      '          (read sections 1 to 3, then only the template you choose)',
+      '  PART 3  capture.js, an optional script that turns the HTML into a GIF',
+      '-->',
+      '',
+      '# PART 1: Instructions',
+      '',
+      skill.replace(/^# Animated infographic post\n/, '## Animated infographic post\n'),
+      '',
+      '---',
+      '',
+      '# PART 2: The Kit',
+      '',
+      kit.replace(/^# Kit: page shell, icons and templates\n/, '').trim(),
+      '',
+      '---',
+      '',
+      '# PART 3: capture.js (optional)',
+      '',
+      'Save this as `capture.js` to turn a finished `post.html` into `post.gif`,',
+      '`post.mp4` and `poster.png`.',
+      '',
+      `${fence}js`,
+      captureScript,
+      fence,
+      '',
+    ].join('\n');
     fs.writeFileSync(path.join(ROOT, 'skill', 'animated-infographic-post-portable.md'), portable);
     console.log(`portable: ${portable.length} chars`);
   }

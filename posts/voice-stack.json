@@ -73,7 +73,7 @@
     }
   },
   "caption": {
-    "hook": "You don't need a paid API to build a voice agent.",
+    "hook": "You can build a voice agent without a paid API.",
     "body": [
       "5 open-source repos handle the whole call.",
       "About 250k GitHub stars between them.",

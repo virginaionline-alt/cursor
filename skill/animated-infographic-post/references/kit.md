@@ -21,7 +21,7 @@ completely: the animation stops working if any part is shortened.
 - `tpl-TEMPLATE`: the template name, for example `tpl-list`.
 - `--accent`: the brand highlight colour.
 - Title: wrap ONE phrase in `<em>`; it is shown in the accent colour and never breaks across lines, so keep it under 18 characters.
-- When the title fits on one line, add `--content-top:204px` to the canvas style so the body moves up.
+- A title of 30 characters or fewer fits on one line: then add `--content-top:204px` to the canvas style so the body moves up. A longer title wraps to two lines: leave the default. Never let it reach three.
 - Footer photo: use `<img src="PHOTO_URL" alt="">` in place of the initials span when a photo URL or data URI is available.
 
 ```html
@@ -211,7 +211,11 @@ window.renderAt(0);
 ## 2. Icons
 
 Use an icon by name: `<i data-icon="mic"></i>`. The page script swaps it for
-the drawing. Copy the entries you use into `ICONS` (replace `ICON_ENTRIES`).
+the drawing. Available names: check, x, arrow, mic, timer, zap, bot, user, headset, layers, search, lock, doc, action, book, message, shield, target, wave, route, gauge, database, list, moon, heart, flask, bars, tag, send, progress, done, star, code, laptop, flow, speaker, ear, spark.
+
+The lines below are entries for the `ICONS` object that is already in the
+shell. Copy the lines for the icons you use over `ICON_ENTRIES`. The
+`const ICONS = {` and the closing `};` are in the shell already.
 
 ```js
 check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
@@ -272,10 +276,10 @@ the loop exportable frame by frame.
 | `class="mark" data-at="5200" data-dur="520"` | A highlight that wipes in behind the words. |
 | `data-spot="400,1020"` | A border glow that pulses once: start, length. |
 
-Rules of thumb: reveal things in reading order, top to bottom; finish all
-reveals by about 65% of the loop so the finished frame holds for 3 seconds;
-elements without `data-at` are always visible, which is right for card
-frames, labels and headings.
+Rules of thumb: reveal things in reading order, top to bottom. Use each
+template's loop length as given: it already leaves a few seconds of the
+finished frame before the loop restarts. Elements without `data-at` are
+always visible, which is right for card frames, labels and headings.
 
 Colours for rows and tiles: add class `c-sky`, `c-mint`, `c-violet`,
 `c-amber`, `c-rose` or `c-lime`.
@@ -292,6 +296,7 @@ Colours for rows and tiles: add class `c-sky`, `c-mint`, `c-violet`,
 - Bar width: --w is the item value as a percent of the largest value.
 - The example shows 3 rows; write all of yours the same way. More than 7 rows will not fit.
 - The total at the bottom counts over the whole reveal (data-dur = rows × 520 + 500).
+- A value with a decimal (27.1) needs data-fmt="dec1" on its number; whole values (114) take no data-fmt. The total follows the same rule.
 - Monogram tile: 2 letters of the name. Do not draw real logos.
 - Budgets: name ≤ 16 characters, tag ≤ 8, text ≤ 46.
 
@@ -377,7 +382,8 @@ Example body (title of this example: "7 GitHub repos to build AI agents"):
 **Loop length:** `data-duration="10800"`
 
 - Row i starts at 400 + i × 1900 ms. Inside a row: left side rises at +0, the weak line fades in at +300, the strike draws at +800, the tick pops at +1050, the better line types from +1100.
-- The rail on the left fills over rows × 1900 ms.
+- The rail on the left starts at 400 ms and fills over rows × 1900 ms.
+- Typing time for the better line: 650 ms for a short line, up to 900 ms for a long one.
 - The example shows 2 rows; write 4.
 - Budgets: name ≤ 12 characters, text ≤ 55, weak line ≤ 50, better line ≤ 85.
 
