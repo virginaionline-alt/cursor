@@ -20,7 +20,12 @@
         "panel": {
           "type": "doc",
           "title": "GOOD TO KNOW",
-          "lines": ["★ 188k stars on GitHub", "Small option: gemma4:e2b", "That one is a 7.2 GB download", "Plan for about 8 GB of memory"]
+          "lines": [
+            "★ 188k stars on GitHub",
+            "Small option: gemma4:e2b",
+            "That one is a 7.2 GB download",
+            "Plan for about 8 GB of memory"
+          ]
         }
       },
       {
@@ -38,40 +43,53 @@
           "type": "flow",
           "title": "HOW IT FITS · ★ 160k",
           "steps": [
-            { "icon": "message", "text": "You type at localhost:8080" },
-            { "icon": "laptop", "text": "Ollama runs the model" },
-            { "icon": "done", "text": "The answer stays local" }
+            {
+              "icon": "message",
+              "text": "You type at localhost:8080"
+            },
+            {
+              "icon": "laptop",
+              "text": "Ollama runs the model"
+            },
+            {
+              "icon": "done",
+              "text": "The answer stays local"
+            }
           ]
         }
       }
     ],
     "foot": [
-      { "name": "Start small", "text": "Pick a small model first. Bigger ones need more memory." },
-      { "name": "Then go offline", "text": "After the download, both tools work with no internet." }
+      {
+        "name": "Start small",
+        "text": "Pick a small model first. Bigger ones need more memory."
+      },
+      {
+        "name": "Then go offline",
+        "text": "After the download, both tools work with no internet."
+      }
     ]
   },
   "caption": {
-    "hook": "You can run an AI model on your own laptop tonight, for free.",
-    "lines": [
-      "No subscription.",
-      "No API key.",
-      "Two tools do it."
-    ],
-    "sections": [
-      {
-        "items": [
-          { "text": "1. [Ollama] ★ 188k: the engine", "sub": ["Downloads a model and runs it on your machine.", "Works on macOS, Windows and Linux.", "One command: ollama run gemma4"] },
-          { "text": "2. [Open WebUI] ★ 160k: the chat", "sub": ["A chat window in your browser for your local models.", "Built to run entirely offline.", "Needs Python 3.12. Run: pip install open-webui, then open-webui serve", "Then open http://localhost:8080"] },
-          { "text": "3. Start small", "sub": ["The small Gemma 4 variant (gemma4:e2b) is a 7.2 GB download.", "Ollama recommends about 8 GB of memory for it."] }
-        ]
-      }
-    ],
-    "outro": [
-      "A laptop model is smaller than the big cloud ones, so expect simpler answers.",
+    "hook": "You can run an AI model on your laptop tonight.",
+    "body": [
+      "No subscription. No API key.",
+      "2 free tools do it.",
+      "One runs the model. The other gives you the chat.",
+      "Tool 1: [Ollama] ★ 188k stars",
+      "It downloads a model and runs it on your machine.",
+      "One command:\n↳ ollama run gemma4",
+      "What you get:\n- Works on macOS, Windows and Linux.\n- A small option, gemma4:e2b, is a 7.2 GB download.\n- Ollama recommends about 8 GB of memory for it.",
+      "Tool 2: [Open WebUI] ★ 160k stars",
+      "It gives your local models a chat window in the browser.",
+      "Two commands, with Python 3.12:\n↳ pip install open-webui\n↳ open-webui serve",
+      "What you get:\n- A chat page at http://localhost:8080\n- It connects to your models through Ollama.\n- It is built to run entirely offline.",
+      "One catch:",
+      "☒ A laptop model is smaller than the big cloud ones.\n↳ Expect simpler answers.",
       "But your prompts never leave your machine.",
-      "Checked against both projects' GitHub pages on 28 November 2026."
+      "Ollama → https://github.com/ollama/ollama\nOpen WebUI → https://github.com/open-webui/open-webui"
     ],
     "repost": "to help someone who wants private AI without a bill.",
-    "ps": "What would you ask a model that never leaves your laptop?"
+    "ps": "What is the first thing you would ask it?"
   }
 }

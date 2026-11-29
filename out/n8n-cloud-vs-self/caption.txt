@@ -1,36 +1,42 @@
-Self-hosted n8n is free. That does not make it the cheaper choice.
+Self-hosted n8n is free.
+
+That does not make it the cheaper choice.
 
 It is the same product, run two ways.
 
-Three checks decide which one fits you.
+3 checks decide which one fits you.
 
-1. Cost
-└ Cloud is a paid plan with a quota of workflow executions.
-└ One execution is one run of a workflow.
-└ The self-hosted Community edition is free. You pay for the server.
+Check 1: Cost.
+↳ Cloud is a paid plan with a quota of workflow executions.
+↳ One execution is one run of a workflow.
+↳ The self-hosted Community edition is free. You pay for the server.
 
-2. Setup
-└ On Cloud you sign up and build.
-└ Self-hosted means you run the server, the updates and the backups.
+Check 2: Setup.
+↳ On Cloud you sign up and build.
+↳ Self-hosted means you run the server, the updates and the backups.
 
-3. Control
-└ Self-hosted runs on your own server, under your own rules.
-└ On Cloud, the Code node cannot import external npm modules.
+Check 3: Control.
+↳ Self-hosted runs on your own server, under your own rules.
+↳ On Cloud, the Code node can't import external npm modules.
 
-4. Choose
-└ No one to maintain a server? Cloud.
-└ High volume or strict data rules? Self-host.
+A simple way to choose:
 
-One thing people miss:
+No one to maintain a server? → Cloud.
+High volume? → Self-host.
+Strict data rules? → Self-host.
 
-The free edition is licensed for your own internal business use.
+One catch most comparisons skip:
 
-Read n8n's Sustainable Use License before you resell it to clients.
+☒ The free edition is licensed for your own internal business use.
+↳ Read the Sustainable Use License before you resell it to clients.
+→ https://github.com/n8n-io/n8n/blob/master/LICENSE.md
+
+So start on Cloud. Self-host when volume or data rules demand it.
 
 Checked against n8n's docs on 28 November 2026.
 
 Repost ♻️ to help someone choosing between the two this week.
 
-P.S. Are you on Cloud or self-hosted, and would you switch?
+P.S. Cloud or self-hosted, which one are you on?
 
 Follow Md Taufique Alam for weekly AI automation.

@@ -44,26 +44,22 @@
     ]
   },
   "caption": {
-    "hook": "Most bad Claude Code output starts with a vague prompt.",
-    "lines": [
-      "The official docs are clear about this.",
-      "Four habits fix most of it."
+    "hook": "You're blaming Claude Code for a vague prompt.",
+    "body": [
+      "4 habits fix most of it.",
+      "All 4 are in the official docs.",
+      "Each one takes seconds to add.",
+      "Here's each habit, with the fix:",
+      "Step 1: Be specific.\n↳ Name the file, the symptom and what \"fixed\" looks like.\n↳ Not: Fix the login bug.\n↳ Write: Login returns 401 for valid users. Check auth.ts.",
+      "Step 2: Give it a check to run.\n↳ \"Run the auth tests after, and keep going until they pass.\"\n↳ Then ask to see the output.\n↳ \"All tests pass\" on its own tells you very little.",
+      "Step 3: Plan before it edits.\n↳ Press Shift+Tab for plan mode, or start a prompt with /plan.\n↳ Claude reads the code and proposes a plan.\n↳ No edits until you approve.",
+      "Step 4: Save your rules once.\n↳ Put always-do rules in CLAUDE.md.\n↳ Run /init and it writes a starter file.\n↳ Claude reads it at the start of every session.",
+      "One catch before you rely on it:",
+      "☒ CLAUDE.md is guidance, not a guarantee.\n↳ Keep it to the rules you want in every session.",
+      "So fix the brief before you blame the model.",
+      "The official best practices → https://code.claude.com/docs/en/best-practices"
     ],
-    "sections": [
-      {
-        "items": [
-          { "text": "1. Be specific", "sub": ["Name the file, the symptom and what \"fixed\" looks like.", "It saves you a round of corrections later."] },
-          { "text": "2. Add a check", "sub": ["\"Run the auth tests after, and keep going until they pass.\"", "Ask to see the output. \"All tests pass\" on its own tells you very little."] },
-          { "text": "3. Plan first", "sub": ["Press Shift+Tab for plan mode, or start one prompt with /plan.", "Claude reads the code and proposes a plan. No edits until you approve."] },
-          { "text": "4. Save the rules", "sub": ["Put always-do rules in CLAUDE.md. /init writes a starter file.", "It is guidance, not a guarantee. Keep it short."] }
-        ]
-      }
-    ],
-    "outro": [
-      "None of this needs a new tool.",
-      "It is the same model with a better brief."
-    ],
-    "repost": "to help someone who is fighting with Claude Code.",
-    "ps": "Which of the four do you skip most?"
+    "repost": "to help someone fighting with Claude Code.",
+    "ps": "Which of the 4 are you adding first?"
   }
 }

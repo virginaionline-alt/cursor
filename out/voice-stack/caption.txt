@@ -1,37 +1,51 @@
-You can build a voice agent without a single paid API.
+You don't need a paid API to build a voice agent.
 
-Every call is the same four jobs.
+5 open-source repos handle the whole call.
 
-There is an open-source repo for each one.
+About 250k GitHub stars between them.
 
-And one framework that connects them.
+Every call is the same 4 jobs.
 
-1. Listen: [Silero VAD] ★ 10.8k
-└ Detects when the caller starts and stops speaking.
+Here's the repo for each one:
 
-2. Transcribe: [faster-whisper] ★ 27.1k
-└ Runs OpenAI's Whisper models on your own machine.
+Step 1: Listen.
+[Silero VAD] ★ 10.8k stars
+↳ Detects when the caller starts and stops speaking.
+→ https://github.com/snakers4/silero-vad
 
-3. Think: [Ollama] ★ 188k
-└ Runs the language model locally.
+Step 2: Transcribe.
+[faster-whisper] ★ 27.1k stars
+↳ Runs OpenAI's Whisper models on your own machine.
+→ https://github.com/SYSTRAN/faster-whisper
 
-4. Speak: [Piper] ★ 6.4k
-└ Fast, local text to speech.
+Step 3: Think.
+[Ollama] ★ 188k stars
+↳ Runs the language model locally.
+→ https://github.com/ollama/ollama
 
-The glue: [Pipecat] ★ 17.5k
-└ An open-source Python framework for real-time voice agents.
-└ It has built-in support for all four.
+Step 4: Speak.
+[Piper] ★ 6.4k stars
+↳ Fast, local text to speech.
+→ https://github.com/OHF-Voice/piper1-gpl
 
-Free does not mean fast.
+What connects them:
 
-Measure the delay on your own hardware before a client hears it.
+[Pipecat] ★ 17.5k stars
+↳ A Python framework for real-time voice agents.
+↳ It has built-in support for all 4.
+→ https://github.com/pipecat-ai/pipecat
 
-Piper is GPL-3.0, so check the licenses before you ship.
+Two catches before you promise it to a client:
+
+☒ Free does not mean fast.
+↳ Measure the delay on your own hardware first.
+☒ Piper is GPL-3.0.
+↳ Check every license before you ship.
 
 Star counts are from GitHub on 28 November 2026.
 
 Repost ♻️ to help someone pricing their first voice agent.
 
-P.S. Would you run a client's calls on local models?
+P.S. Which of the 4 jobs would you still pay an API for?
 
 Follow Md Taufique Alam for weekly AI automation.

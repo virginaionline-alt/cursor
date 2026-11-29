@@ -69,78 +69,28 @@
     ]
   },
   "caption": {
-    "hook": "You don't need a paid platform to build an AI agent.",
-    "lines": [
-      "7 repos on GitHub cover most of it.",
+    "hook": "7 GitHub repos to build AI agents.",
+    "body": [
       "671k stars between them.",
-      "Sorted by how you like to build:"
+      "You don't need a paid platform to start.",
+      "Each one can run on your own server.",
+      "Here are the 7, sorted by how you build:",
+      "VISUAL BUILDERS",
+      "[n8n] ★ 212k stars\n↳ Workflow automation with AI built in.\n→ https://github.com/n8n-io/n8n",
+      "[Dify] ★ 162k stars\n↳ Agent workflows and RAG in one workspace.\n→ https://github.com/langgenius/dify",
+      "[Langflow] ★ 157k stars\n↳ Build and deploy agents and workflows visually.\n→ https://github.com/langflow-ai/langflow",
+      "CODE FRAMEWORKS",
+      "[CrewAI] ★ 61.3k stars\n↳ A crew of agents, each with its own role.\n→ https://github.com/crewAIInc/crewAI",
+      "[LangGraph] ★ 45.5k stars\n↳ Agents built as graphs that keep state.\n→ https://github.com/langchain-ai/langgraph",
+      "VOICE",
+      "[Pipecat] ★ 17.5k stars\n↳ Voice agents that answer in real time.\n→ https://github.com/pipecat-ai/pipecat",
+      "[LiveKit Agents] ★ 15.4k stars\n↳ A framework for realtime voice AI agents.\n→ https://github.com/livekit/agents",
+      "Two catches before you pick:",
+      "☒ Stars show popularity, not quality.\n☒ Not all 7 are open source in the strict sense.\n↳ n8n is fair-code. Dify adds its own conditions.",
+      "So read the license before you build a business on it.",
+      "Star counts are from GitHub on 28 November 2026."
     ],
-    "sections": [
-      {
-        "title": "VISUAL BUILDERS",
-        "items": [
-          {
-            "text": "[n8n] ★ 212k",
-            "sub": [
-              "Workflow automation with native AI. Self-host it or use their cloud."
-            ]
-          },
-          {
-            "text": "[Dify] ★ 162k",
-            "sub": [
-              "Agentic workflows and RAG pipelines in one workspace."
-            ]
-          },
-          {
-            "text": "[Langflow] ★ 157k",
-            "sub": [
-              "Build and deploy AI agents and workflows."
-            ]
-          }
-        ]
-      },
-      {
-        "title": "CODE FRAMEWORKS",
-        "items": [
-          {
-            "text": "[CrewAI] ★ 61.3k",
-            "sub": [
-              "Orchestrates role-playing, autonomous AI agents."
-            ]
-          },
-          {
-            "text": "[LangGraph] ★ 45.5k",
-            "sub": [
-              "Resilient agents, built as graphs with state."
-            ]
-          }
-        ]
-      },
-      {
-        "title": "VOICE",
-        "items": [
-          {
-            "text": "[Pipecat] ★ 17.5k",
-            "sub": [
-              "Framework for voice agents and realtime AI."
-            ]
-          },
-          {
-            "text": "[LiveKit Agents] ★ 15.4k",
-            "sub": [
-              "Framework for realtime voice AI agents."
-            ]
-          }
-        ]
-      }
-    ],
-    "outro": [
-      "Star counts are from GitHub on 28 November 2026.",
-      "Not all seven are open source in the strict sense.",
-      "n8n is fair-code, and Dify adds its own conditions.",
-      "Read each license before you build a business on it."
-    ],
-    "repost": "to help someone who is about to pay for an agent builder.",
-    "ps": "Which repo would you add to the list?"
+    "repost": "to help someone about to pay for an agent builder.",
+    "ps": "Which repo are you opening first?"
   }
 }

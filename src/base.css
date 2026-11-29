@@ -32,6 +32,11 @@ body {
   background: #000;
 }
 
+body {
+  display: grid;
+  justify-content: center;
+}
+
 .canvas {
   position: relative;
   width: 1080px;

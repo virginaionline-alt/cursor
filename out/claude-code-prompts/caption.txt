@@ -1,31 +1,44 @@
-Most bad Claude Code output starts with a vague prompt.
+You're blaming Claude Code for a vague prompt.
 
-The official docs are clear about this.
+4 habits fix most of it.
 
-Four habits fix most of it.
+All 4 are in the official docs.
 
-1. Be specific
-└ Name the file, the symptom and what "fixed" looks like.
-└ It saves you a round of corrections later.
+Each one takes seconds to add.
 
-2. Add a check
-└ "Run the auth tests after, and keep going until they pass."
-└ Ask to see the output. "All tests pass" on its own tells you very little.
+Here's each habit, with the fix:
 
-3. Plan first
-└ Press Shift+Tab for plan mode, or start one prompt with /plan.
-└ Claude reads the code and proposes a plan. No edits until you approve.
+Step 1: Be specific.
+↳ Name the file, the symptom and what "fixed" looks like.
+↳ Not: Fix the login bug.
+↳ Write: Login returns 401 for valid users. Check auth.ts.
 
-4. Save the rules
-└ Put always-do rules in CLAUDE.md. /init writes a starter file.
-└ It is guidance, not a guarantee. Keep it short.
+Step 2: Give it a check to run.
+↳ "Run the auth tests after, and keep going until they pass."
+↳ Then ask to see the output.
+↳ "All tests pass" on its own tells you very little.
 
-None of this needs a new tool.
+Step 3: Plan before it edits.
+↳ Press Shift+Tab for plan mode, or start a prompt with /plan.
+↳ Claude reads the code and proposes a plan.
+↳ No edits until you approve.
 
-It is the same model with a better brief.
+Step 4: Save your rules once.
+↳ Put always-do rules in CLAUDE.md.
+↳ Run /init and it writes a starter file.
+↳ Claude reads it at the start of every session.
 
-Repost ♻️ to help someone who is fighting with Claude Code.
+One catch before you rely on it:
 
-P.S. Which of the four do you skip most?
+☒ CLAUDE.md is guidance, not a guarantee.
+↳ Keep it to the rules you want in every session.
+
+So fix the brief before you blame the model.
+
+The official best practices → https://code.claude.com/docs/en/best-practices
+
+Repost ♻️ to help someone fighting with Claude Code.
+
+P.S. Which of the 4 are you adding first?
 
 Follow Md Taufique Alam for weekly AI automation.

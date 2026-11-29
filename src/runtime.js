@@ -94,8 +94,14 @@
   window.__duration = DURATION;
   window.__holdTime = DURATION - OUTRO - 60;
 
-  // Opened directly in a browser: just play on a loop.
+  // Opened directly in a browser: shrink to fit the screen and play on a loop.
   if (!root.dataset.capture) {
+    const canvas = document.querySelector('.canvas');
+    const fit = () => {
+      canvas.style.zoom = Math.min(window.innerWidth / 1080, window.innerHeight / 1350, 1);
+    };
+    fit();
+    window.addEventListener('resize', fit);
     const start = performance.now();
     const tick = (now) => {
       window.renderAt(now - start);
